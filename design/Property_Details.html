@@ -1,0 +1,277 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Property Details — CampusStay</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d0e157f848c052b0===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#315CDB',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EFF0FF',
+        'on-primary-container': '#00277F',
+        'secondary': '#8B5CF6',
+        'on-secondary': '#0F0F0F',
+        'secondary-container': '#F6EDFF',
+        'on-secondary-container': '#3C0091',
+        'background': '#F7F8FC',
+        'on-background': '#172033',
+        'surface': '#FFFFFF',
+        'on-surface': '#172033',
+        'surface-container-low': '#F1F3FA',
+        'surface-container': '#E8ECF7',
+        'on-surface-variant': '#555E74',
+        'muted': '#7B8498',
+        'outline': '#CBD2E6',
+        'outline-variant': '#E2E6F2',
+        'success': '#16A36A',
+        'on-success': '#282828',
+        'success-container': '#E6F7EF',
+        'on-success-container': '#0C5C3B',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#991B1B',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-background flex flex-col pb-24">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <a href="../explore/Explore.html" aria-label="Back to explore" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface border border-outline-variant text-on-surface">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Property Details</span>
+      <button id="fav-toggle" type="button" aria-label="Save listing" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface border border-outline-variant text-on-surface">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">favorite</span>
+      </button>
+    </header>
+
+    <main class="flex flex-col gap-gutter-lg px-page-margin pt-gutter-lg">
+
+      <!-- Photo Gallery -->
+      <section class="flex flex-col gap-gutter-sm">
+        <div class="relative overflow-hidden rounded-lg bg-surface-container-low aspect-[16/10] border border-outline-variant">
+          <img id="main-gallery-img" src="https://lh3.googleusercontent.com/aida/ALJJyrDr4spYYEf12AlbN3jHl0Z8gRb7mjUZhI_OHQTNGMw0D11syXOILxAtR6rxN7mN823kH5o9leeyd7yopN0kA-runxYrMPmIAy9sWnk3KFKoYu5LW54V2wklorNBjDmeJK7oxwxB1tWFaM95dyRKAmPwMmLcOoKpj8Bpsa_r97hAaNDUhdhZQN9oTboBqdcqdxS9p5sp_pH7hciF5uY-hKhHi2EDi6_o79wspy4h-s7E4F2huRHrUawjKjk4kUDA0A" alt="2BHK Furnished Flat living room" class="w-full h-full object-cover" data-stitch-original-src="46dd9325c2dadc93===../../images/prop_viman_nagar_flat.jpg">
+          <span class="absolute bottom-3 right-3 px-gutter-sm py-gutter-xs rounded-full bg-surface text-on-surface font-mono text-mono-sm">1 / 3</span>
+        </div>
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <button type="button" data-img="../../images/prop_viman_nagar_flat.jpg" class="thumb-btn overflow-hidden rounded-sm border-2 border-primary aspect-[16/10]">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDr4spYYEf12AlbN3jHl0Z8gRb7mjUZhI_OHQTNGMw0D11syXOILxAtR6rxN7mN823kH5o9leeyd7yopN0kA-runxYrMPmIAy9sWnk3KFKoYu5LW54V2wklorNBjDmeJK7oxwxB1tWFaM95dyRKAmPwMmLcOoKpj8Bpsa_r97hAaNDUhdhZQN9oTboBqdcqdxS9p5sp_pH7hciF5uY-hKhHi2EDi6_o79wspy4h-s7E4F2huRHrUawjKjk4kUDA0A" alt="Living room" class="w-full h-full object-cover" data-stitch-original-src="46dd9325c2dadc93===../../images/prop_viman_nagar_flat.jpg">
+          </button>
+          <button type="button" data-img="../../images/prop_baner_shared.jpg" class="thumb-btn overflow-hidden rounded-sm border border-outline-variant aspect-[16/10]">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDCWBPMcJcJxwy8dYzrAUmwADIRNiOcwvmA_fulXkDsJkI9LWhheSZjFvwAy_MPuVuib4coGR-oDjXQS6jeVDaPKtvZatbqkSvpIczMifRej8wvJPaQM1RW7X6KHa8huJf01S_nVqprqCtBreqWVrMJv_XG2d5Q5ei8kupnHw_ancG3cdh0IsWJowQi4w2zMuqsm0REh-9j9XFcF91cO15uU5aJhU5l8sEDPg61vW-xnY7_x_JU54yAPdsj" alt="Bedroom" class="w-full h-full object-cover" data-stitch-original-src="d09eea942ec828ef===../../images/prop_baner_shared.jpg">
+          </button>
+          <button type="button" data-img="../../images/prop_kothrud_pg.jpg" class="thumb-btn overflow-hidden rounded-sm border border-outline-variant aspect-[16/10]">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD4pJgnsTi2uUY9oWZL5Tj-8kJ-ZiKxy1bgYYiTuzpBXeCXoipV0nQqHE3kao7j79VTkJTAwqzMU75qu87U9mC0evkOFnNXdOvOpbzK9Adgwcj9LNwprVDqobHbnOaBYyUxw3GU8Wc538cvyARAWyQNrzbvGr8uJ98wBe2Gudv5wYeub72ayQUM5wZg88uHGWzZ9B-_bz8zWD3PC5-5xHp5FFgYUo9W_dCCecWT5ZniL6QKCk9b0SSrow" alt="Study area" class="w-full h-full object-cover" data-stitch-original-src="dd6b5e9ec6e9af8a===../../images/prop_kothrud_pg.jpg">
+          </button>
+        </div>
+      </section>
+
+      <!-- Title, Rent, Deposit & Verification -->
+      <section class="bg-surface border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span class="inline-flex items-center gap-gutter-xs bg-success-container text-on-success-container px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+            Property &amp; Owner Verified
+          </span>
+          <span class="font-label text-label-sm text-primary">1 Bed Available</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Sunlit 2BHK Furnished Flat</h1>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Lane 7, Viman Nagar, Pune · 0.6 km from Symbiosis</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-md pt-gutter-sm border-t border-outline-variant">
+          <div class="flex flex-col">
+            <span class="font-label text-label-sm text-on-surface-variant">Monthly Rent</span>
+            <span class="font-mono text-title-lg text-primary tabular-nums">₹11,500/mo</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-label text-label-sm text-on-surface-variant">Security Deposit</span>
+            <span class="font-mono text-title-lg text-on-surface tabular-nums">₹20,000</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Description & Amenities -->
+      <section class="bg-surface border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">About this space</h2>
+        <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Bright, airy 2BHK apartment on the 3rd floor with a shared balcony, study desks, 100 Mbps fiber Wi-Fi, washing machine, and modular kitchen. Ideal for Symbiosis or nearby college students.
+        </p>
+        <div class="flex flex-wrap gap-gutter-xs">
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-low text-on-surface font-label text-label-sm">100 Mbps Wi-Fi</span>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-low text-on-surface font-label text-label-sm">Washing Machine</span>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-low text-on-surface font-label text-label-sm">Study Desk</span>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-low text-on-surface font-label text-label-sm">24/7 Water</span>
+        </div>
+      </section>
+
+      <!-- Existing Flatmates -->
+      <section class="bg-surface border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Existing flatmates (2)</h2>
+        <div class="flex items-center gap-gutter-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCkfHbuWnsarTbYYk6B5Lu38eDPhNPuviW9F0xXSP4aXy21XDb9PBv2MfZazwf-X2I_8o1MeLtFXrd8x6wRNeyGKYCMpl3aDMUzm6jzjDcMON4nbaCmVMPoJ7OV34-CX3cn8Fv6mOQ5onB3LywIUgs3uFZQ6woixQMeDzGmaEL6Zhiq1ifgZnvXp8eKflTssmFg5oJBsro1DIkngwOy2GpCx0ffXaQmYSuGJVeGrwgGK1bWL0dWK_V2NkUXt95l" alt="Rohan Kulkarni" class="w-11 h-11 rounded-full object-cover border border-outline-variant" data-stitch-original-src="861117fd4aeb8e32===../../images/avatar_student_rohan.jpg">
+          <div class="flex flex-col">
+            <span class="font-label text-label-lg text-on-surface">Rohan Kulkarni</span>
+            <span class="font-body text-body-sm text-on-surface-variant">B.Tech CSE, 3rd Year · Quiet, Non-smoker</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Location & Map -->
+      <section class="bg-surface border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Location &amp; campus distance</h2>
+        <div class="overflow-hidden rounded-md border border-outline-variant aspect-[16/9] bg-surface-container-low">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDmPr8GYsIX2PRjDHevC7QE8i-VhuocRE74eJ7utM4i-GBcdClMqm-Y4U7t_Dw5gS1HjJ7VLpXRMHuzy6qyeCv93V0I0SRwUB_OanhfHcOvmRJuChiuPKOVt4GsjHr30k4PCYF8htdc5sW-IfuBvFsXbDMPOHPWV-Ke7r3YTrSdb4KWjXPqp2-pJbULAnRxQaz_nwaM6ArbLOnfxVdWUe8s-FJGKWieN0_LSrgS1Ht7BkbkL-XQF5OBtg" alt="Map of Viman Nagar near Symbiosis" class="w-full h-full object-cover" data-stitch-original-src="74e8bc88050e3f58===../../images/map_viman_nagar.jpg">
+        </div>
+        <p class="font-body text-body-sm text-on-surface-variant">8 min walk to Symbiosis International University · 4 min to Phoenix Marketcity</p>
+      </section>
+
+      <!-- Owner & House Rules -->
+      <section class="bg-surface border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDa7GHe6MGNmXc8H29uPnOUpfTSKbx4lrsi_FTAomaZDQ0uNt79A6NKIrIj3bcJGmpdhNDZbdF_sOSckRSY_NsVJgMBtuu4GfDR_tNNDWKRJL8oxeM20A-uClMkyQV4KLqygiXUjMqLMOKWiFp-vKagRYIweeifZa_X4wx_jn4I0S5vJk2nz1TU4tkiZGWJserY6qc2JKyAUQAJKLIaGyQ-Cs0UEDphZirYNIEkMWFac6NL0SI4xtMnXV5ABnk" alt="Rajesh Patil" class="w-11 h-11 rounded-full object-cover border border-outline-variant" data-stitch-original-src="991416e9f8dedf28===../../images/avatar_owner_rajesh.jpg">
+            <div class="flex flex-col">
+              <span class="font-label text-label-lg text-on-surface">Rajesh Patil</span>
+              <span class="font-body text-body-sm text-on-surface-variant">Verified Property Owner</span>
+            </div>
+          </div>
+          <a href="../messages/Messages.html" class="px-gutter-md py-gutter-xs rounded-md bg-primary-container text-on-primary-container font-label text-label-md">Chat</a>
+        </div>
+        <div class="pt-gutter-sm border-t border-outline-variant flex flex-col gap-gutter-xs">
+          <h3 class="font-label text-label-md text-on-surface">House rules</h3>
+          <p class="font-body text-body-sm text-on-surface-variant">No smoking indoors · Quiet hours after 11 PM · 1 month notice period</p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Sticky Bottom CTA Bar -->
+    <footer class="fixed bottom-0 inset-x-0 z-30 max-w-md mx-auto bg-surface border-t border-outline-variant px-page-margin py-gutter-md flex items-center gap-gutter-sm">
+      <a href="../messages/Messages.html" class="flex-1 inline-flex items-center justify-center gap-gutter-xs bg-primary-container text-on-primary-container px-gutter-md py-gutter-md rounded-md font-label text-label-lg">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+        <span>Message</span>
+      </a>
+      <button id="request-btn" type="button" class="flex-[2] inline-flex items-center justify-center gap-gutter-xs bg-primary text-on-primary px-gutter-lg py-gutter-md rounded-md font-label text-label-lg hover:opacity-95">
+        <span data-design-text-token="label-lg">Send Request</span>
+      </button>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var mainImg = document.getElementById('main-gallery-img');
+      document.querySelectorAll('.thumb-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var src = btn.getAttribute('data-img');
+          if (mainImg && src) mainImg.src = src;
+          document.querySelectorAll('.thumb-btn').forEach(function (b) {
+            b.classList.remove('border-2', 'border-primary');
+            b.classList.add('border', 'border-outline-variant');
+          });
+          btn.classList.remove('border', 'border-outline-variant');
+          btn.classList.add('border-2', 'border-primary');
+        });
+      });
+      var reqBtn = document.getElementById('request-btn');
+      if (reqBtn) {
+        reqBtn.addEventListener('click', function () {
+          reqBtn.disabled = true;
+          reqBtn.classList.remove('bg-primary', 'text-on-primary');
+          reqBtn.classList.add('bg-success-container', 'text-on-success-container');
+          reqBtn.textContent = 'Request Sent';
+        });
+      }
+      var favBtn = document.getElementById('fav-toggle');
+      if (favBtn) {
+        favBtn.addEventListener('click', function () {
+          favBtn.classList.toggle('text-error');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

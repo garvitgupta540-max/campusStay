@@ -1,0 +1,244 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile — CampusStay</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d0e157f848c052b0===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#315CDB',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EFF0FF',
+        'on-primary-container': '#00277F',
+        'secondary': '#8B5CF6',
+        'on-secondary': '#0F0F0F',
+        'secondary-container': '#F6EDFF',
+        'on-secondary-container': '#3C0091',
+        'background': '#F7F8FC',
+        'on-background': '#172033',
+        'surface': '#FFFFFF',
+        'on-surface': '#172033',
+        'surface-container-low': '#F1F3FA',
+        'surface-container': '#E8ECF7',
+        'on-surface-variant': '#555E74',
+        'muted': '#7B8498',
+        'outline': '#CBD2E6',
+        'outline-variant': '#E2E6F2',
+        'success': '#16A36A',
+        'on-success': '#282828',
+        'success-container': '#E6F7EF',
+        'on-success-container': '#0C5C3B',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#991B1B',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-background flex flex-col pb-24">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-page-margin py-gutter-md flex items-center justify-between">
+      <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Profile</h1>
+      <a href="../onboarding/Onboarding.html" class="font-label text-label-md text-primary hover:underline">Edit</a>
+    </header>
+
+    <main class="flex flex-col gap-gutter-lg px-page-margin pt-gutter-lg">
+
+      <!-- Identity & Verification Card -->
+      <section class="bg-surface border border-outline-variant rounded-lg p-gutter-lg flex items-center gap-gutter-md shadow-[0_4px_16px_-4px_rgba(23,32,51,0.06)]">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrA9JIfpwVAv2SWLmRl9SJRPXALUgeEXG3QDm_QQPXZXl9nnEMf5JUi9vdCyfPHOflAheCKbAHghEp6BeYOysg95HfQdjX9qbXw_zVb-cm1nzbbzkbWRr_QIVEexm0aWuRIFyoHyb2i2CLc1iXkNEY-u6Inr-34M6wx02e3hfst28EdGEdKJv2D7ly6wHUrJJAeW6VWQJCl74ixlDT5T2zWf32LlCdWawSStUWbrbiaW-38q5GII-3siL9MFbs5h" alt="Aarav Deshmukh" class="w-16 h-16 rounded-full object-cover border border-outline-variant shrink-0" data-stitch-original-src="c02082d6f3f90e28===../../images/avatar_student_aarav.jpg">
+        <div class="flex flex-col gap-gutter-xs min-w-0 flex-1">
+          <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Aarav Deshmukh</h2>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">MIT-WPU · B.Des 2028 · Pune</p>
+          <div class="flex items-center gap-gutter-xs">
+            <span class="inline-flex items-center gap-gutter-xs bg-success-container text-on-success-container px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified_user</span>
+              Phone &amp; College Verified
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Stats -->
+      <section class="grid grid-cols-3 gap-gutter-sm">
+        <div class="bg-surface border border-outline-variant rounded-lg p-gutter-md flex flex-col items-center">
+          <span class="font-mono text-title-lg text-primary tabular-nums">4</span>
+          <span class="font-label text-label-sm text-on-surface-variant">Saved</span>
+        </div>
+        <div class="bg-surface border border-outline-variant rounded-lg p-gutter-md flex flex-col items-center">
+          <span class="font-mono text-title-lg text-on-surface tabular-nums">2</span>
+          <span class="font-label text-label-sm text-on-surface-variant">Requests</span>
+        </div>
+        <div class="bg-surface border border-outline-variant rounded-lg p-gutter-md flex flex-col items-center">
+          <span class="font-mono text-title-lg text-on-surface tabular-nums">₹12k</span>
+          <span class="font-label text-label-sm text-on-surface-variant">Budget</span>
+        </div>
+      </section>
+
+      <!-- Account Menu -->
+      <section class="bg-surface border border-outline-variant rounded-lg divide-y divide-outline-variant overflow-hidden">
+        <a href="../explore/Explore.html" class="px-gutter-lg py-gutter-md flex items-center justify-between hover:bg-surface-container-low">
+          <div class="flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">favorite</span>
+            <span class="font-label text-label-lg text-on-surface">Saved Listings</span>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">chevron_right</span>
+        </a>
+        <a href="../property-details/PropertyDetails.html" class="px-gutter-lg py-gutter-md flex items-center justify-between hover:bg-surface-container-low">
+          <div class="flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">assignment</span>
+            <span class="font-label text-label-lg text-on-surface">My Accommodation Requests</span>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">chevron_right</span>
+        </a>
+        <a href="../share-flat/ShareFlat.html" class="px-gutter-lg py-gutter-md flex items-center justify-between hover:bg-surface-container-low">
+          <div class="flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">add_home</span>
+            <span class="font-label text-label-lg text-on-surface">My Property Listings</span>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">chevron_right</span>
+        </a>
+        <a href="../onboarding/Onboarding.html" class="px-gutter-lg py-gutter-md flex items-center justify-between hover:bg-surface-container-low">
+          <div class="flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">tune</span>
+            <span class="font-label text-label-lg text-on-surface">Roommate Preferences</span>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">chevron_right</span>
+        </a>
+      </section>
+
+      <!-- Settings & Logout -->
+      <section class="bg-surface border border-outline-variant rounded-lg divide-y divide-outline-variant overflow-hidden">
+        <a href="../admin/AdminDashboard.html" class="px-gutter-lg py-gutter-md flex items-center justify-between hover:bg-surface-container-low">
+          <div class="flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">admin_panel_settings</span>
+            <span class="font-label text-label-lg text-on-surface">Admin Panel (Web)</span>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">open_in_new</span>
+        </a>
+        <a href="../welcome/Welcome.html" class="px-gutter-lg py-gutter-md flex items-center gap-gutter-md text-error hover:bg-error-container">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+          <span class="font-label text-label-lg">Log Out</span>
+        </a>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar (5 primary tabs) -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 inset-x-0 z-30 max-w-md mx-auto bg-surface border-t border-outline-variant px-gutter-xs py-gutter-sm">
+      <ul class="grid grid-cols-5 items-center">
+        <li>
+          <a href="../home/Home.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="../explore/Explore.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">explore</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Explore</span>
+          </a>
+        </li>
+        <li>
+          <a href="../roommates/Roommates.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">group</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Roommates</span>
+          </a>
+        </li>
+        <li>
+          <a href="../messages/Messages.html" class="relative flex flex-col items-center gap-gutter-xs py-gutter-xs text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">chat_bubble</span>
+            <span class="absolute top-1 right-5 w-2 h-2 rounded-full bg-secondary"></span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Messages</span>
+          </a>
+        </li>
+        <li>
+          <a href="../profile/Profile.html" aria-current="page" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-primary">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">person</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+
+</body></html>

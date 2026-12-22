@@ -1,0 +1,284 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Share Your Flat — CampusStay</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d0e157f848c052b0===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#315CDB',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EFF0FF',
+        'on-primary-container': '#00277F',
+        'secondary': '#8B5CF6',
+        'on-secondary': '#0F0F0F',
+        'secondary-container': '#F6EDFF',
+        'on-secondary-container': '#3C0091',
+        'background': '#F7F8FC',
+        'on-background': '#172033',
+        'surface': '#FFFFFF',
+        'on-surface': '#172033',
+        'surface-container-low': '#F1F3FA',
+        'surface-container': '#E8ECF7',
+        'on-surface-variant': '#555E74',
+        'muted': '#7B8498',
+        'outline': '#CBD2E6',
+        'outline-variant': '#E2E6F2',
+        'success': '#16A36A',
+        'on-success': '#282828',
+        'success-container': '#E6F7EF',
+        'on-success-container': '#0C5C3B',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#991B1B',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-background flex flex-col justify-between px-page-margin py-gutter-lg gap-section">
+
+    <!-- Header & Progress -->
+    <header class="flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <a href="../home/Home.html" aria-label="Close listing form" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface border border-outline-variant text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Share Your Flat</span>
+        <span id="sf-counter" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">1 / 3</span>
+      </div>
+      <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+        <div id="sf-bar" class="h-full w-1/3 bg-primary rounded-full transition-all duration-surface-enter"></div>
+      </div>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-gutter-lg">
+      <!-- Step 1: Location, Rooms & Rent -->
+      <section id="sf-step-1" class="bg-surface border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Flat &amp; rent details</h1>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface">Property Location</span>
+          <input type="text" value="Lane 7, Viman Nagar, Pune" class="w-full rounded-md border border-outline-variant bg-surface px-gutter-md py-gutter-sm text-body-md text-on-surface">
+        </label>
+
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-variant">Bedrooms</span>
+            <select class="w-full rounded-md border border-outline-variant bg-surface px-gutter-sm py-gutter-xs text-body-md text-on-surface">
+              <option>1 BHK</option>
+              <option selected>2 BHK</option>
+              <option>3 BHK</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-variant">Avail. Rooms</span>
+            <input type="number" value="1" class="w-full rounded-md border border-outline-variant bg-surface px-gutter-sm py-gutter-xs font-mono text-mono-sm text-on-surface">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-variant">Avail. Beds</span>
+            <input type="number" value="1" class="w-full rounded-md border border-outline-variant bg-surface px-gutter-sm py-gutter-xs font-mono text-mono-sm text-on-surface">
+          </label>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Rent per Person</span>
+            <input type="text" value="₹11,500" class="w-full rounded-md border border-outline-variant bg-surface px-gutter-md py-gutter-sm font-mono text-mono-sm text-on-surface">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Security Deposit</span>
+            <input type="text" value="₹20,000" class="w-full rounded-md border border-outline-variant bg-surface px-gutter-md py-gutter-sm font-mono text-mono-sm text-on-surface">
+          </label>
+        </div>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface">Existing Flatmates</span>
+          <input type="text" value="2 students (MIT-WPU &amp; Symbiosis)" class="w-full rounded-md border border-outline-variant bg-surface px-gutter-md py-gutter-sm text-body-md text-on-surface">
+        </label>
+      </section>
+
+      <!-- Step 2: Facilities & Photos -->
+      <section id="sf-step-2" hidden class="bg-surface border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Facilities &amp; photos</h1>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface">Included Amenities</span>
+          <div class="flex flex-wrap gap-gutter-sm">
+            <span class="px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-md">Wi-Fi</span>
+            <span class="px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-md">Washing Machine</span>
+            <span class="px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-md">Kitchen</span>
+            <span class="px-gutter-md py-gutter-xs rounded-full bg-surface border border-outline-variant text-on-surface font-label text-label-md">AC</span>
+            <span class="px-gutter-md py-gutter-xs rounded-full bg-surface border border-outline-variant text-on-surface font-label text-label-md">Parking</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface">Flat Photographs</span>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div class="aspect-[16/10] rounded-md overflow-hidden border border-outline-variant">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDr4spYYEf12AlbN3jHl0Z8gRb7mjUZhI_OHQTNGMw0D11syXOILxAtR6rxN7mN823kH5o9leeyd7yopN0kA-runxYrMPmIAy9sWnk3KFKoYu5LW54V2wklorNBjDmeJK7oxwxB1tWFaM95dyRKAmPwMmLcOoKpj8Bpsa_r97hAaNDUhdhZQN9oTboBqdcqdxS9p5sp_pH7hciF5uY-hKhHi2EDi6_o79wspy4h-s7E4F2huRHrUawjKjk4kUDA0A" alt="Uploaded living room" class="w-full h-full object-cover" data-stitch-original-src="46dd9325c2dadc93===../../images/prop_viman_nagar_flat.jpg">
+            </div>
+            <button type="button" class="aspect-[16/10] rounded-md border-2 border-dashed border-outline bg-surface-container-low flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">add_a_photo</span>
+              <span class="font-label text-label-sm">Add Photo</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 3: Description, Rules & Move-in -->
+      <section id="sf-step-3" hidden class="bg-surface border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">House rules &amp; move-in</h1>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface">Description</span>
+          <textarea rows="3" class="w-full rounded-md border border-outline-variant bg-surface px-gutter-md py-gutter-sm text-body-md text-on-surface">Sunlit 2BHK near Symbiosis. Looking for a tidy, easygoing student to take the second bedroom.</textarea>
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface">House Rules</span>
+          <input type="text" value="No smoking indoors · Quiet hours after 11 PM" class="w-full rounded-md border border-outline-variant bg-surface px-gutter-md py-gutter-sm text-body-md text-on-surface">
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface">Preferred Move-in Date</span>
+          <input type="date" value="2027-01-15" class="w-full rounded-md border border-outline-variant bg-surface px-gutter-md py-gutter-sm text-body-md text-on-surface">
+        </label>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Controls -->
+    <footer class="flex items-center gap-gutter-sm">
+      <button id="sf-prev" type="button" hidden class="px-gutter-lg py-gutter-md rounded-md bg-surface border border-outline-variant text-on-surface font-label text-label-lg">Back</button>
+      <button id="sf-next" type="button" class="flex-1 inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-gutter-xl py-gutter-md rounded-md font-label text-label-lg hover:opacity-95">
+        <span id="sf-next-label">Next: Facilities &amp; Photos</span>
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+      </button>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var step = 1;
+      var total = 3;
+      var nextBtn = document.getElementById('sf-next');
+      var prevBtn = document.getElementById('sf-prev');
+      var nextLabel = document.getElementById('sf-next-label');
+      var counter = document.getElementById('sf-counter');
+      var bar = document.getElementById('sf-bar');
+
+      function update() {
+        for (var i = 1; i <= total; i++) {
+          var el = document.getElementById('sf-step-' + i);
+          if (el) el.hidden = (i !== step);
+        }
+        if (prevBtn) prevBtn.hidden = (step === 1);
+        if (counter) counter.textContent = step + ' / ' + total;
+        if (bar) bar.style.width = (step / total * 100) + '%';
+        if (nextLabel) {
+          nextLabel.textContent = step === 1 ? 'Next: Facilities & Photos' : (step === 2 ? 'Next: Rules & Move-in' : 'Publish Flat Listing');
+        }
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener('click', function () {
+          if (step < total) {
+            step++;
+            update();
+          } else {
+            nextLabel.textContent = 'Listing Published';
+            nextBtn.classList.remove('bg-primary', 'text-on-primary');
+            nextBtn.classList.add('bg-success-container', 'text-on-success-container');
+          }
+        });
+      }
+      if (prevBtn) {
+        prevBtn.addEventListener('click', function () {
+          if (step > 1) {
+            step--;
+            update();
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,216 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private student, flatmate, or property owner account profile containing PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "email": { "type": "string", "format": "email", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "role": { "type": "string", "enum": ["student", "flatmate", "owner"] },
+        "college": { "type": "string", "maxLength": 120 },
+        "course": { "type": "string", "maxLength": 80 },
+        "graduationYear": { "type": "string", "maxLength": 8 },
+        "gender": { "type": "string", "enum": ["Male", "Female", "Other"] },
+        "city": { "type": "string", "maxLength": 40 },
+        "hub": { "type": "string", "maxLength": 80 },
+        "budget": { "type": "number" },
+        "preferredAccommodation": { "type": "string", "enum": ["Shared Flat", "Private Room", "Student PG"] },
+        "moveInDate": { "type": "string", "maxLength": 20 },
+        "foodPreference": { "type": "string", "enum": ["Vegetarian", "Non-Veg", "Eggetarian"] },
+        "habits": { "type": "array", "description": "Up to 8 habit tags" },
+        "avatarUrl": { "type": "string", "maxLength": 400 },
+        "verified": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "email", "role", "college", "course", "city", "hub", "budget", "createdAt", "updatedAt"]
+    },
+    "PropertyListing": {
+      "title": "PropertyListing",
+      "description": "Public student accommodation listing without owner PII.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "shortTitle": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "type": { "type": "string", "enum": ["flat", "pg", "single"] },
+        "rent": { "type": "number" },
+        "deposit": { "type": "number" },
+        "city": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "locality": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "address": { "type": "string", "minLength": 4, "maxLength": 180 },
+        "campusTag": { "type": "string", "enum": ["symbiosis", "mitwpu", "coep"] },
+        "campusName": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "distanceKm": { "type": "number" },
+        "distanceLabel": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "walkTimeLabel": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "badgeText": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "badgeTone": { "type": "string", "enum": ["success", "secondary", "primary"] },
+        "secondaryTag": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "availabilityText": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "roomSummary": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "description": { "type": "string", "minLength": 4, "maxLength": 1200 },
+        "amenities": { "type": "array", "description": "Up to 12 amenity names" },
+        "houseRules": { "type": "string", "minLength": 2, "maxLength": 300 },
+        "moveInDate": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "genderPolicy": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "ownerName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "ownerRole": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "ownerInitials": { "type": "string", "minLength": 1, "maxLength": 4 },
+        "images": { "type": "array", "description": "Up to 6 image paths" },
+        "moderationStatus": { "type": "string", "enum": ["Approved", "Pending Review", "Rejected"] },
+        "addedToday": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "title", "shortTitle", "type", "rent", "deposit", "city", "locality", "address", "campusTag", "campusName", "distanceKm", "description", "amenities", "images", "ownerName", "ownerRole", "ownerInitials", "moderationStatus", "createdAt", "updatedAt"]
+    },
+    "RoommateCard": {
+      "title": "RoommateCard",
+      "description": "Publicly discoverable non-PII roommate preference profile.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "college": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "course": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "sharedCount": { "type": "string", "maxLength": 24 },
+        "bio": { "type": "string", "maxLength": 500 },
+        "budgetRange": { "type": "string", "maxLength": 30 },
+        "area": { "type": "string", "maxLength": 60 },
+        "moveIn": { "type": "string", "maxLength": 30 },
+        "food": { "type": "string", "enum": ["veg", "nonveg", "egg"] },
+        "tags": { "type": "array", "description": "Up to 6 lifestyle labels" },
+        "filterKeys": { "type": "array", "description": "Up to 6 filter keys" },
+        "initials": { "type": "string", "minLength": 1, "maxLength": 4 },
+        "tone": { "type": "string", "enum": ["primary", "secondary", "success"] },
+        "avatarUrl": { "type": "string", "maxLength": 400 },
+        "listed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "college", "course", "bio", "budgetRange", "area", "moveIn", "food", "tags", "filterKeys", "initials", "tone", "listed", "createdAt", "updatedAt"]
+    },
+    "SavedItem": {
+      "title": "SavedItem",
+      "description": "Reference bookmark for a saved property listing or roommate profile.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "targetId", "createdAt"]
+    },
+    "AccommodationRequest": {
+      "title": "AccommodationRequest",
+      "description": "Student inquiry or visit request tied to a verified property listing.",
+      "type": "object",
+      "properties": {
+        "studentUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "listingId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "listingTitle": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "locality": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "rent": { "type": "number" },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "status": { "type": "string", "enum": ["Sent", "Accepted", "Visit Scheduled", "Declined"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentUid", "ownerUid", "listingId", "listingTitle", "locality", "rent", "studentName", "status", "createdAt", "updatedAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Direct messaging thread between two CampusStay members.",
+      "type": "object",
+      "properties": {
+        "memberAUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "memberBUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "memberAName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "memberBName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "memberAInitials": { "type": "string", "minLength": 1, "maxLength": 4 },
+        "memberBInitials": { "type": "string", "minLength": 1, "maxLength": 4 },
+        "memberATone": { "type": "string", "enum": ["primary", "secondary", "success"] },
+        "memberBTone": { "type": "string", "enum": ["primary", "secondary", "success"] },
+        "subtitle": { "type": "string", "maxLength": 120 },
+        "listingId": { "type": "string", "maxLength": 128 },
+        "listingBanner": { "type": "string", "maxLength": 140 },
+        "lastMessageText": { "type": "string", "maxLength": 300 },
+        "blockedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["memberAUid", "memberBUid", "memberAName", "memberBName", "memberAInitials", "memberBInitials", "memberATone", "memberBTone", "subtitle", "lastMessageText", "blockedBy", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Single immutable chat message inside a conversation subcollection.",
+      "type": "object",
+      "properties": {
+        "senderUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "text": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderUid", "text", "createdAt"]
+    },
+    "AdminReport": {
+      "title": "AdminReport",
+      "description": "Safety or listing moderation report submitted by a verified user.",
+      "type": "object",
+      "properties": {
+        "reporterUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "category": { "type": "string", "enum": ["Listing", "User"] },
+        "reason": { "type": "string", "minLength": 4, "maxLength": 500 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["Open", "Resolved", "Dismissed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterUid", "subject", "category", "reason", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account profiles with PII isolated to owner or admin."
+    },
+    "/users/{userId}/savedListings/{listingId}": {
+      "schema": { "$ref": "#/entities/SavedItem" },
+      "description": "Subcollection of property listings bookmarked by the user."
+    },
+    "/users/{userId}/savedRoommates/{roommateId}": {
+      "schema": { "$ref": "#/entities/SavedItem" },
+      "description": "Subcollection of roommate profiles bookmarked by the user."
+    },
+    "/listings/{listingId}": {
+      "schema": { "$ref": "#/entities/PropertyListing" },
+      "description": "Student flats, PGs, and single rooms with moderation status gating."
+    },
+    "/roommates/{userId}": {
+      "schema": { "$ref": "#/entities/RoommateCard" },
+      "description": "Publicly opt-in roommate discovery cards without PII."
+    },
+    "/requests/{requestId}": {
+      "schema": { "$ref": "#/entities/AccommodationRequest" },
+      "description": "Booking and visit inquiries linking a student to a listing and owner."
+    },
+    "/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Two-party conversation metadata connecting students and property owners."
+    },
+    "/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Immutable chat messages authorized via parent conversation membership."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/AdminReport" },
+      "description": "Moderation and safety reports visible to admins and the filing reporter."
+    }
+  }
+}

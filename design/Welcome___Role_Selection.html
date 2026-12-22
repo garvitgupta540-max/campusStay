@@ -1,0 +1,236 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome — CampusStay</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d0e157f848c052b0===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#315CDB',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EFF0FF',
+        'on-primary-container': '#00277F',
+        'secondary': '#8B5CF6',
+        'on-secondary': '#0F0F0F',
+        'secondary-container': '#F6EDFF',
+        'on-secondary-container': '#3C0091',
+        'background': '#F7F8FC',
+        'on-background': '#172033',
+        'surface': '#FFFFFF',
+        'on-surface': '#172033',
+        'surface-container-low': '#F1F3FA',
+        'surface-container': '#E8ECF7',
+        'on-surface-variant': '#555E74',
+        'muted': '#7B8498',
+        'outline': '#CBD2E6',
+        'outline-variant': '#E2E6F2',
+        'success': '#16A36A',
+        'on-success': '#282828',
+        'success-container': '#E6F7EF',
+        'on-success-container': '#0C5C3B',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#991B1B',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-background flex flex-col justify-between px-page-margin py-gutter-xl gap-section">
+
+    <!-- Brand & Hero -->
+    <header class="flex flex-col gap-gutter-lg">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">roofing</span>
+          </div>
+          <span class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">CampusStay</span>
+        </div>
+        <span class="inline-flex items-center gap-gutter-xs bg-success-container text-on-success-container px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm" data-design-text-token="label-sm">Zero Brokerage</span>
+      </div>
+
+      <div class="relative overflow-hidden rounded-lg bg-surface-container-low aspect-[16/10] border border-outline-variant">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDr4spYYEf12AlbN3jHl0Z8gRb7mjUZhI_OHQTNGMw0D11syXOILxAtR6rxN7mN823kH5o9leeyd7yopN0kA-runxYrMPmIAy9sWnk3KFKoYu5LW54V2wklorNBjDmeJK7oxwxB1tWFaM95dyRKAmPwMmLcOoKpj8Bpsa_r97hAaNDUhdhZQN9oTboBqdcqdxS9p5sp_pH7hciF5uY-hKhHi2EDi6_o79wspy4h-s7E4F2huRHrUawjKjk4kUDA0A" alt="Bright furnished student apartment in India" class="w-full h-full object-cover" data-stitch-original-src="46dd9325c2dadc93===../../images/prop_viman_nagar_flat.jpg">
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 class="font-display text-display-lg-mobile text-on-surface text-balance" data-design-text-token="display-lg-mobile">
+          Verified student homes &amp; flatmates
+        </h1>
+        <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Find flats, PGs, and compatible roommates near your campus across Pune, Bengaluru, and Delhi NCR.
+        </p>
+      </div>
+    </header>
+
+    <!-- Role Selection -->
+    <section aria-label="Choose your role" class="flex flex-col gap-gutter-md">
+      <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">How will you use CampusStay?</h2>
+
+      <div class="flex flex-col gap-gutter-sm" role="radiogroup" aria-label="Account role">
+        <button type="button" data-role="student" aria-checked="true" class="role-card w-full text-left bg-surface border-2 border-primary rounded-lg p-gutter-md flex items-center gap-gutter-md transition-colors duration-state-change">
+          <div class="w-11 h-11 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">school</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs min-w-0 flex-1">
+            <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">I&#39;m a Student</span>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Find flats, PGs, or compatible roommates</span>
+          </div>
+          <span class="role-check material-symbols-outlined text-[22px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+        </button>
+
+        <button type="button" data-role="flatmate" aria-checked="false" class="role-card w-full text-left bg-surface border border-outline-variant rounded-lg p-gutter-md flex items-center gap-gutter-md transition-colors duration-state-change hover:border-primary">
+          <div class="w-11 h-11 rounded-md bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">add_home</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs min-w-0 flex-1">
+            <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Existing Flatmate</span>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">List a spare bed or room in your flat</span>
+          </div>
+          <span class="role-check material-symbols-outlined text-[22px] text-outline" aria-hidden="true">radio_button_unchecked</span>
+        </button>
+
+        <button type="button" data-role="owner" aria-checked="false" class="role-card w-full text-left bg-surface border border-outline-variant rounded-lg p-gutter-md flex items-center gap-gutter-md transition-colors duration-state-change hover:border-primary">
+          <div class="w-11 h-11 rounded-md bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">real_estate_agent</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs min-w-0 flex-1">
+            <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Property Owner</span>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">List PGs, hostels, or student apartments</span>
+          </div>
+          <span class="role-check material-symbols-outlined text-[22px] text-outline" aria-hidden="true">radio_button_unchecked</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Primary CTA -->
+    <footer class="flex flex-col gap-gutter-sm">
+      <a href="../auth/Auth.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-gutter-xl py-gutter-md rounded-md font-body text-label-lg transition-colors duration-state-change hover:opacity-95 active:scale-[0.98]">
+        <span id="continue-label" data-design-text-token="label-lg">Continue as Student</span>
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+      </a>
+      <p class="text-center font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+        Already registered? <a href="../auth/Auth.html" class="font-label text-label-md text-primary hover:underline">Log in</a>
+      </p>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var cards = document.querySelectorAll('.role-card');
+      var ctaLabel = document.getElementById('continue-label');
+      var labels = {
+        student: 'Continue as Student',
+        flatmate: 'Continue as Flatmate',
+        owner: 'Continue as Property Owner'
+      };
+      cards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          var role = card.getAttribute('data-role');
+          cards.forEach(function (c) {
+            c.setAttribute('aria-checked', 'false');
+            c.classList.remove('border-2', 'border-primary');
+            c.classList.add('border', 'border-outline-variant');
+            var icon = c.querySelector('.role-check');
+            if (icon) {
+              icon.textContent = 'radio_button_unchecked';
+              icon.classList.remove('text-primary');
+              icon.classList.add('text-outline');
+              icon.style.fontVariationSettings = "'FILL' 0";
+            }
+          });
+          card.setAttribute('aria-checked', 'true');
+          card.classList.remove('border', 'border-outline-variant');
+          card.classList.add('border-2', 'border-primary');
+          var activeIcon = card.querySelector('.role-check');
+          if (activeIcon) {
+            activeIcon.textContent = 'check_circle';
+            activeIcon.classList.remove('text-outline');
+            activeIcon.classList.add('text-primary');
+            activeIcon.style.fontVariationSettings = "'FILL' 1";
+          }
+          if (ctaLabel && labels[role]) ctaLabel.textContent = labels[role];
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

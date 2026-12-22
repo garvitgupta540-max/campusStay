@@ -1,0 +1,312 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find Roommate — CampusStay</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d0e157f848c052b0===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#315CDB',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EFF0FF',
+        'on-primary-container': '#00277F',
+        'secondary': '#8B5CF6',
+        'on-secondary': '#0F0F0F',
+        'secondary-container': '#F6EDFF',
+        'on-secondary-container': '#3C0091',
+        'background': '#F7F8FC',
+        'on-background': '#172033',
+        'surface': '#FFFFFF',
+        'on-surface': '#172033',
+        'surface-container-low': '#F1F3FA',
+        'surface-container': '#E8ECF7',
+        'on-surface-variant': '#555E74',
+        'muted': '#7B8498',
+        'outline': '#CBD2E6',
+        'outline-variant': '#E2E6F2',
+        'success': '#16A36A',
+        'on-success': '#282828',
+        'success-container': '#E6F7EF',
+        'on-success-container': '#0C5C3B',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#991B1B',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-background flex flex-col pb-24">
+
+    <!-- Top App Bar (Shell Parity) -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded-full bg-secondary text-on-secondary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Roommate match</span>
+          <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Pune Students</span>
+        </div>
+      </div>
+      <a href="../onboarding/Onboarding.html" class="px-gutter-md py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md">Edit Preferences</a>
+    </header>
+
+    <main class="flex flex-col gap-gutter-lg px-page-margin pt-gutter-lg">
+
+      <!-- Preference Filter Strip -->
+      <div class="flex items-center gap-gutter-sm overflow-x-auto no-scrollbar -mx-page-margin px-page-margin">
+        <button type="button" data-rm-filter="all" class="rm-chip shrink-0 px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-md">All Matches</button>
+        <button type="button" data-rm-filter="veg" class="rm-chip shrink-0 px-gutter-md py-gutter-xs rounded-full bg-surface border border-outline-variant text-on-surface font-label text-label-md">Vegetarian</button>
+        <button type="button" data-rm-filter="early" class="rm-chip shrink-0 px-gutter-md py-gutter-xs rounded-full bg-surface border border-outline-variant text-on-surface font-label text-label-md">Early Riser</button>
+        <button type="button" data-rm-filter="nonsmoker" class="rm-chip shrink-0 px-gutter-md py-gutter-xs rounded-full bg-surface border border-outline-variant text-on-surface font-label text-label-md">Non-smoker</button>
+      </div>
+
+      <!-- Roommate Card 1 -->
+      <article data-rm-tags="veg early nonsmoker" class="rm-card bg-surface border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md shadow-[0_4px_16px_-4px_rgba(23,32,51,0.06)]">
+        <div class="flex items-start justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCkfHbuWnsarTbYYk6B5Lu38eDPhNPuviW9F0xXSP4aXy21XDb9PBv2MfZazwf-X2I_8o1MeLtFXrd8x6wRNeyGKYCMpl3aDMUzm6jzjDcMON4nbaCmVMPoJ7OV34-CX3cn8Fv6mOQ5onB3LywIUgs3uFZQ6woixQMeDzGmaEL6Zhiq1ifgZnvXp8eKflTssmFg5oJBsro1DIkngwOy2GpCx0ffXaQmYSuGJVeGrwgGK1bWL0dWK_V2NkUXt95l" alt="Rohan Kulkarni" class="w-14 h-14 rounded-full object-cover border border-outline-variant shrink-0" data-stitch-original-src="861117fd4aeb8e32===../../images/avatar_student_rohan.jpg">
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Rohan Kulkarni</h2>
+              <p class="font-body text-body-sm text-on-surface-variant text-balance" data-design-text-token="body-sm">MIT-WPU · B.Tech CSE (3rd Yr)</p>
+            </div>
+          </div>
+          <span class="shrink-0 bg-secondary-container text-on-secondary-container px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm">4/5 Shared</span>
+        </div>
+
+        <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Looking for a calm 2BHK near Kothrud or Viman Nagar. Usually studying or coding in the evenings, cook simple veg meals on weekends.
+        </p>
+
+        <div class="grid grid-cols-3 gap-gutter-sm bg-surface-container-low rounded-md p-gutter-sm">
+          <div class="flex flex-col">
+            <span class="font-label text-label-sm text-on-surface-variant">Budget</span>
+            <span class="font-mono text-mono-sm text-on-surface tabular-nums">₹10k–12k</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-label text-label-sm text-on-surface-variant">Area</span>
+            <span class="font-label text-label-sm text-on-surface">Kothrud</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-label text-label-sm text-on-surface-variant">Move-in</span>
+            <span class="font-label text-label-sm text-on-surface">Jan 10</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-gutter-xs">
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Vegetarian</span>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-low text-on-surface font-label text-label-sm">Early riser</span>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-low text-on-surface font-label text-label-sm">Non-smoker</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm pt-gutter-xs">
+          <a href="../messages/Messages.html" class="flex-1 inline-flex items-center justify-center gap-gutter-xs bg-primary text-on-primary px-gutter-md py-gutter-sm rounded-md font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+            <span>Connect</span>
+          </a>
+          <button type="button" class="connect-save px-gutter-md py-gutter-sm rounded-md bg-surface-container-low text-on-surface font-label text-label-md">Save</button>
+        </div>
+      </article>
+
+      <!-- Roommate Card 2 -->
+      <article data-rm-tags="veg nonsmoker" class="rm-card bg-surface border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md shadow-[0_4px_16px_-4px_rgba(23,32,51,0.06)]">
+        <div class="flex items-start justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDfybnm4sBkSkEMUArDlS6NN0jvcNje_ILy4Zwp168Ep10GN64A0lncaWi9G4h1tZ58j-IKZ06keQ-BTjwYQ_WHu71qhmlaYlMUUWW84WtBiBp7Xrxn9EpQnl8DdmhMd_wQZJzWYcJ9x_sSssH03lx9uTQVuiKinyAa9Gdp4mGU8iVs5XHf5g8QI50tkyA_h_YpzzOdy0igliPnvTV_UCOFpNr1Mt52XSzEVPDGotLSxt9SYI0YmPlbg_OPFnuCVA" alt="Ananya Joshi" class="w-14 h-14 rounded-full object-cover border border-outline-variant shrink-0" data-stitch-original-src="2e00405e933714d9===../../images/avatar_student_ananya.jpg">
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Ananya Joshi</h2>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Symbiosis · BBA (2nd Yr)</p>
+            </div>
+          </div>
+          <span class="shrink-0 bg-secondary-container text-on-secondary-container px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm">3/5 Shared</span>
+        </div>
+
+        <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Design &amp; marketing intern looking to team up for a 2BHK in Viman Nagar. Clean common spaces and friendly vibe.
+        </p>
+
+        <div class="grid grid-cols-3 gap-gutter-sm bg-surface-container-low rounded-md p-gutter-sm">
+          <div class="flex flex-col">
+            <span class="font-label text-label-sm text-on-surface-variant">Budget</span>
+            <span class="font-mono text-mono-sm text-on-surface tabular-nums">₹11k–14k</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-label text-label-sm text-on-surface-variant">Area</span>
+            <span class="font-label text-label-sm text-on-surface">Viman Nagar</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-label text-label-sm text-on-surface-variant">Move-in</span>
+            <span class="font-label text-label-sm text-on-surface">Feb 1</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-gutter-xs">
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Vegetarian</span>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-low text-on-surface font-label text-label-sm">Non-smoker</span>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-low text-on-surface font-label text-label-sm">Night owl</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm pt-gutter-xs">
+          <a href="../messages/Messages.html" class="flex-1 inline-flex items-center justify-center gap-gutter-xs bg-primary text-on-primary px-gutter-md py-gutter-sm rounded-md font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+            <span>Connect</span>
+          </a>
+          <button type="button" class="connect-save px-gutter-md py-gutter-sm rounded-md bg-surface-container-low text-on-surface font-label text-label-md">Save</button>
+        </div>
+      </article>
+
+      <p class="text-center font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+        Shared preference counts are based on your self-selected habits to help start a conversation.
+      </p>
+
+    </main>
+
+    <!-- Bottom Navigation Bar (5 primary tabs) -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 inset-x-0 z-30 max-w-md mx-auto bg-surface border-t border-outline-variant px-gutter-xs py-gutter-sm">
+      <ul class="grid grid-cols-5 items-center">
+        <li>
+          <a href="../home/Home.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="../explore/Explore.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">explore</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Explore</span>
+          </a>
+        </li>
+        <li>
+          <a href="../roommates/Roommates.html" aria-current="page" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-primary">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">group</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Roommates</span>
+          </a>
+        </li>
+        <li>
+          <a href="../messages/Messages.html" class="relative flex flex-col items-center gap-gutter-xs py-gutter-xs text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">chat_bubble</span>
+            <span class="absolute top-1 right-5 w-2 h-2 rounded-full bg-secondary"></span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Messages</span>
+          </a>
+        </li>
+        <li>
+          <a href="../profile/Profile.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      var chips = document.querySelectorAll('.rm-chip');
+      var cards = document.querySelectorAll('.rm-card');
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var f = chip.getAttribute('data-rm-filter');
+          chips.forEach(function (c) {
+            c.classList.remove('bg-primary', 'text-on-primary');
+            c.classList.add('bg-surface', 'border', 'border-outline-variant', 'text-on-surface');
+          });
+          chip.classList.remove('bg-surface', 'border', 'border-outline-variant', 'text-on-surface');
+          chip.classList.add('bg-primary', 'text-on-primary');
+          cards.forEach(function (card) {
+            var tags = card.getAttribute('data-rm-tags') || '';
+            card.hidden = !(f === 'all' || tags.indexOf(f) !== -1);
+          });
+        });
+      });
+      document.querySelectorAll('.connect-save').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var saved = btn.textContent === 'Saved';
+          btn.textContent = saved ? 'Save' : 'Saved';
+          btn.classList.toggle('bg-primary-container', !saved);
+          btn.classList.toggle('text-on-primary-container', !saved);
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

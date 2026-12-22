@@ -1,0 +1,316 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Onboarding — CampusStay</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d0e157f848c052b0===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#315CDB',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EFF0FF',
+        'on-primary-container': '#00277F',
+        'secondary': '#8B5CF6',
+        'on-secondary': '#0F0F0F',
+        'secondary-container': '#F6EDFF',
+        'on-secondary-container': '#3C0091',
+        'background': '#F7F8FC',
+        'on-background': '#172033',
+        'surface': '#FFFFFF',
+        'on-surface': '#172033',
+        'surface-container-low': '#F1F3FA',
+        'surface-container': '#E8ECF7',
+        'on-surface-variant': '#555E74',
+        'muted': '#7B8498',
+        'outline': '#CBD2E6',
+        'outline-variant': '#E2E6F2',
+        'success': '#16A36A',
+        'on-success': '#282828',
+        'success-container': '#E6F7EF',
+        'on-success-container': '#0C5C3B',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#991B1B',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-background flex flex-col justify-between px-page-margin py-gutter-lg gap-section">
+
+    <!-- Step Progress Header -->
+    <header class="flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <button id="prev-step-btn" type="button" aria-label="Previous step" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface border border-outline-variant text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </button>
+        <span id="step-counter" class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Step 1 of 3</span>
+        <a href="../home/Home.html" class="font-label text-label-md text-on-surface-variant hover:text-primary" data-design-text-token="label-md">Skip</a>
+      </div>
+      <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+        <div id="step-bar" class="h-full w-1/3 bg-primary rounded-full transition-all duration-surface-enter"></div>
+      </div>
+    </header>
+
+    <!-- Step 1: Identity & College -->
+    <main class="flex-1 flex flex-col gap-gutter-lg">
+      <section id="step-1" class="onboard-step flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Tell us about your college</h1>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">We&#39;ll surface verified flats and roommates near your campus.</p>
+        </div>
+
+        <div class="bg-surface border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA9JIfpwVAv2SWLmRl9SJRPXALUgeEXG3QDm_QQPXZXl9nnEMf5JUi9vdCyfPHOflAheCKbAHghEp6BeYOysg95HfQdjX9qbXw_zVb-cm1nzbbzkbWRr_QIVEexm0aWuRIFyoHyb2i2CLc1iXkNEY-u6Inr-34M6wx02e3hfst28EdGEdKJv2D7ly6wHUrJJAeW6VWQJCl74ixlDT5T2zWf32LlCdWawSStUWbrbiaW-38q5GII-3siL9MFbs5h" alt="Profile preview" class="w-16 h-16 rounded-full object-cover border border-outline-variant" data-stitch-original-src="c02082d6f3f90e28===../../images/avatar_student_aarav.jpg">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-title text-title-md text-on-surface">Aarav Deshmukh</span>
+              <button type="button" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-primary">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">photo_camera</span>
+                Change photo
+              </button>
+            </div>
+          </div>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">College / University</span>
+            <input type="text" value="MIT World Peace University (MIT-WPU)" class="w-full rounded-md border border-outline-variant bg-surface px-gutter-md py-gutter-sm text-body-md text-on-surface">
+          </label>
+
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">Course</span>
+              <input type="text" value="B.Des Product" class="w-full rounded-md border border-outline-variant bg-surface px-gutter-md py-gutter-sm text-body-md text-on-surface">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">Graduation Year</span>
+              <select class="w-full rounded-md border border-outline-variant bg-surface px-gutter-md py-gutter-sm text-body-md text-on-surface">
+                <option>2027</option>
+                <option selected>2028</option>
+                <option>2029</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Gender</span>
+            <div class="grid grid-cols-3 gap-gutter-sm">
+              <button type="button" class="py-gutter-sm rounded-md bg-primary-container text-on-primary-container font-label text-label-md border border-primary">Male</button>
+              <button type="button" class="py-gutter-sm rounded-md bg-surface text-on-surface font-label text-label-md border border-outline-variant">Female</button>
+              <button type="button" class="py-gutter-sm rounded-md bg-surface text-on-surface font-label text-label-md border border-outline-variant">Other</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 2: Budget, City & Accommodation -->
+      <section id="step-2" hidden class="onboard-step flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Budget &amp; stay preferences</h1>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Set your monthly limit and preferred accommodation type.</p>
+        </div>
+
+        <div class="bg-surface border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Preferred City</span>
+            <select class="w-full rounded-md border border-outline-variant bg-surface px-gutter-md py-gutter-sm text-body-md text-on-surface">
+              <option selected>Pune</option>
+              <option>Bengaluru</option>
+              <option>Delhi NCR</option>
+              <option>Mumbai</option>
+            </select>
+          </label>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-on-surface">Monthly Budget</span>
+              <span id="budget-val" class="font-mono text-mono-sm text-primary tabular-nums">₹12,000/mo</span>
+            </div>
+            <input id="budget-slider" type="range" min="5000" max="25000" step="500" value="12000" class="w-full accent-primary">
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Preferred Accommodation</span>
+            <div class="flex flex-wrap gap-gutter-sm">
+              <button type="button" class="px-gutter-md py-gutter-sm rounded-full bg-primary text-on-primary font-label text-label-md">Shared Flat</button>
+              <button type="button" class="px-gutter-md py-gutter-sm rounded-full bg-surface border border-outline-variant text-on-surface font-label text-label-md">Private Room</button>
+              <button type="button" class="px-gutter-md py-gutter-sm rounded-full bg-surface border border-outline-variant text-on-surface font-label text-label-md">Student PG</button>
+            </div>
+          </div>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Expected Move-in Date</span>
+            <input type="date" value="2027-01-10" class="w-full rounded-md border border-outline-variant bg-surface px-gutter-md py-gutter-sm text-body-md text-on-surface">
+          </label>
+        </div>
+      </section>
+
+      <!-- Step 3: Food & Lifestyle -->
+      <section id="step-3" hidden class="onboard-step flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Lifestyle &amp; habits</h1>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Helps surface roommates with matching daily routines.</p>
+        </div>
+
+        <div class="bg-surface border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Food Preference</span>
+            <div class="grid grid-cols-3 gap-gutter-sm">
+              <button type="button" class="py-gutter-sm rounded-md bg-primary-container text-on-primary-container font-label text-label-md border border-primary">Vegetarian</button>
+              <button type="button" class="py-gutter-sm rounded-md bg-surface text-on-surface font-label text-label-md border border-outline-variant">Non-Veg</button>
+              <button type="button" class="py-gutter-sm rounded-md bg-surface text-on-surface font-label text-label-md border border-outline-variant">Eggetarian</button>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Daily Rhythm &amp; Habits</span>
+            <div class="flex flex-wrap gap-gutter-sm">
+              <span class="px-gutter-md py-gutter-sm rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md">Non-smoker</span>
+              <span class="px-gutter-md py-gutter-sm rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md">Early riser</span>
+              <span class="px-gutter-md py-gutter-sm rounded-full bg-surface border border-outline-variant text-on-surface font-label text-label-md">Night owl</span>
+              <span class="px-gutter-md py-gutter-sm rounded-full bg-surface border border-outline-variant text-on-surface font-label text-label-md">Quiet study</span>
+              <span class="px-gutter-md py-gutter-sm rounded-full bg-surface border border-outline-variant text-on-surface font-label text-label-md">Pet friendly</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Action -->
+    <footer class="flex flex-col gap-gutter-sm">
+      <button id="next-step-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-gutter-xl py-gutter-md rounded-md font-body text-label-lg hover:opacity-95">
+        <span id="next-step-label" data-design-text-token="label-lg">Continue</span>
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+      </button>
+      <a id="finish-link" href="../home/Home.html" hidden class="w-full inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-gutter-xl py-gutter-md rounded-md font-body text-label-lg hover:opacity-95">
+        <span data-design-text-token="label-lg">Finish &amp; Explore Stays</span>
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+      </a>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var step = 1;
+      var total = 3;
+      var nextBtn = document.getElementById('next-step-btn');
+      var finishLink = document.getElementById('finish-link');
+      var prevBtn = document.getElementById('prev-step-btn');
+      var counter = document.getElementById('step-counter');
+      var bar = document.getElementById('step-bar');
+      var slider = document.getElementById('budget-slider');
+      var budgetVal = document.getElementById('budget-val');
+
+      function renderStep() {
+        for (var i = 1; i <= total; i++) {
+          var el = document.getElementById('step-' + i);
+          if (el) el.hidden = (i !== step);
+        }
+        if (counter) counter.textContent = 'Step ' + step + ' of ' + total;
+        if (bar) bar.style.width = (step / total * 100) + '%';
+        if (nextBtn) nextBtn.hidden = (step === total);
+        if (finishLink) finishLink.hidden = (step !== total);
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener('click', function () {
+          if (step < total) {
+            step++;
+            renderStep();
+          }
+        });
+      }
+      if (prevBtn) {
+        prevBtn.addEventListener('click', function () {
+          if (step > 1) {
+            step--;
+            renderStep();
+          }
+        });
+      }
+      if (slider && budgetVal) {
+        slider.addEventListener('input', function () {
+          budgetVal.textContent = '₹' + Number(slider.value).toLocaleString('en-IN') + '/mo';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

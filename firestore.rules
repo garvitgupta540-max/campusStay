@@ -1,0 +1,507 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ---- Shared Security Primitives ----
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isVerified() && (
+        request.auth.token.email == 'garvitgupta540@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isBoundedString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isBoundedStringList(val, maxItems) {
+      return val is list && val.size() <= maxItems && (val.size() == 0 || (val[0] is string && val[0].size() <= 120));
+    }
+
+    function isValidImageItem(val) {
+      return val is string && (
+        (val.size() <= 400 && (val.matches('^/.*') || val.matches('^https?://.*'))) ||
+        (val.size() <= 220000 && val.matches('^data:image/(jpeg|png|webp);base64,.*'))
+      );
+    }
+
+    function isValidImageList(val, maxItems) {
+      return val is list && val.size() <= maxItems && (val.size() == 0 || isValidImageItem(val[0]));
+    }
+
+    // ---- Entity Validation Blueprints ----
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'name', 'email', 'role', 'college', 'course', 'city', 'hub', 'budget', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'uid', 'name', 'email', 'phone', 'role', 'college', 'course',
+          'graduationYear', 'gender', 'city', 'hub', 'budget',
+          'preferredAccommodation', 'moveInDate', 'foodPreference',
+          'habits', 'avatarUrl', 'verified', 'createdAt', 'updatedAt'
+        ])
+        && data.uid == userId
+        && isValidId(data.uid)
+        && isBoundedString(data.name, 1, 80)
+        && isBoundedString(data.email, 3, 120)
+        && (!('phone' in data) || isBoundedString(data.phone, 0, 30))
+        && data.role in ['student', 'flatmate', 'owner']
+        && isBoundedString(data.college, 1, 120)
+        && isBoundedString(data.course, 1, 80)
+        && (!('graduationYear' in data) || isBoundedString(data.graduationYear, 0, 8))
+        && (!('gender' in data) || data.gender in ['Male', 'Female', 'Other'])
+        && isBoundedString(data.city, 1, 40)
+        && isBoundedString(data.hub, 1, 80)
+        && data.budget is number && data.budget >= 0 && data.budget <= 200000
+        && (!('preferredAccommodation' in data) || data.preferredAccommodation in ['Shared Flat', 'Private Room', 'Student PG'])
+        && (!('moveInDate' in data) || isBoundedString(data.moveInDate, 0, 20))
+        && (!('foodPreference' in data) || data.foodPreference in ['Vegetarian', 'Non-Veg', 'Eggetarian'])
+        && (!('habits' in data) || isBoundedStringList(data.habits, 8))
+        && (!('avatarUrl' in data) || isBoundedString(data.avatarUrl, 0, 400))
+        && (!('verified' in data) || data.verified is bool)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidListing(data) {
+      return data.keys().hasAll([
+          'ownerUid', 'title', 'shortTitle', 'type', 'rent', 'deposit',
+          'city', 'locality', 'address', 'campusTag', 'campusName',
+          'distanceKm', 'description', 'amenities', 'images',
+          'ownerName', 'ownerRole', 'ownerInitials', 'moderationStatus',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerUid', 'title', 'shortTitle', 'type', 'rent', 'deposit',
+          'city', 'locality', 'address', 'campusTag', 'campusName',
+          'distanceKm', 'distanceLabel', 'walkTimeLabel', 'badgeText',
+          'badgeTone', 'secondaryTag', 'availabilityText', 'roomSummary',
+          'description', 'amenities', 'houseRules', 'moveInDate',
+          'genderPolicy', 'ownerName', 'ownerRole', 'ownerInitials',
+          'images', 'moderationStatus', 'addedToday', 'featured',
+          'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.ownerUid)
+        && isBoundedString(data.title, 2, 120)
+        && isBoundedString(data.shortTitle, 2, 60)
+        && data.type in ['flat', 'pg', 'single']
+        && data.rent is number && data.rent >= 500 && data.rent <= 200000
+        && data.deposit is number && data.deposit >= 0 && data.deposit <= 1000000
+        && isBoundedString(data.city, 2, 40)
+        && isBoundedString(data.locality, 2, 60)
+        && isBoundedString(data.address, 4, 180)
+        && data.campusTag in ['symbiosis', 'mitwpu', 'coep']
+        && isBoundedString(data.campusName, 2, 40)
+        && data.distanceKm is number && data.distanceKm >= 0 && data.distanceKm <= 50
+        && (!('distanceLabel' in data) || isBoundedString(data.distanceLabel, 2, 80))
+        && (!('walkTimeLabel' in data) || isBoundedString(data.walkTimeLabel, 2, 180))
+        && (!('badgeText' in data) || isBoundedString(data.badgeText, 2, 40))
+        && (!('badgeTone' in data) || data.badgeTone in ['success', 'secondary', 'primary'])
+        && (!('secondaryTag' in data) || isBoundedString(data.secondaryTag, 2, 80))
+        && (!('availabilityText' in data) || isBoundedString(data.availabilityText, 2, 60))
+        && (!('roomSummary' in data) || isBoundedString(data.roomSummary, 2, 80))
+        && isBoundedString(data.description, 4, 1200)
+        && isBoundedStringList(data.amenities, 12)
+        && (!('houseRules' in data) || isBoundedString(data.houseRules, 2, 300))
+        && (!('moveInDate' in data) || isBoundedString(data.moveInDate, 2, 40))
+        && (!('genderPolicy' in data) || isBoundedString(data.genderPolicy, 2, 40))
+        && isBoundedString(data.ownerName, 2, 80)
+        && isBoundedString(data.ownerRole, 2, 60)
+        && isBoundedString(data.ownerInitials, 1, 4)
+        && isValidImageList(data.images, 6)
+        && data.moderationStatus in ['Approved', 'Pending Review', 'Rejected']
+        && (!('addedToday' in data) || data.addedToday is bool)
+        && (!('featured' in data) || data.featured is bool)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidRoommate(data, userId) {
+      return data.keys().hasAll([
+          'userId', 'name', 'college', 'course', 'bio', 'budgetRange',
+          'area', 'moveIn', 'food', 'tags', 'filterKeys', 'initials',
+          'tone', 'listed', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'userId', 'name', 'college', 'course', 'sharedCount', 'bio',
+          'budgetRange', 'area', 'moveIn', 'food', 'tags', 'filterKeys',
+          'initials', 'tone', 'avatarUrl', 'listed', 'createdAt', 'updatedAt'
+        ])
+        && data.userId == userId
+        && isValidId(data.userId)
+        && isBoundedString(data.name, 2, 80)
+        && isBoundedString(data.college, 2, 80)
+        && isBoundedString(data.course, 2, 80)
+        && (!('sharedCount' in data) || isBoundedString(data.sharedCount, 0, 24))
+        && isBoundedString(data.bio, 0, 500)
+        && isBoundedString(data.budgetRange, 1, 30)
+        && isBoundedString(data.area, 1, 60)
+        && isBoundedString(data.moveIn, 1, 30)
+        && data.food in ['veg', 'nonveg', 'egg']
+        && isBoundedStringList(data.tags, 6)
+        && isBoundedStringList(data.filterKeys, 6)
+        && isBoundedString(data.initials, 1, 4)
+        && data.tone in ['primary', 'secondary', 'success']
+        && (!('avatarUrl' in data) || isBoundedString(data.avatarUrl, 0, 400))
+        && data.listed is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSavedItem(data, userId, targetId) {
+      return data.keys().hasAll(['userId', 'targetId', 'createdAt'])
+        && data.keys().hasOnly(['userId', 'targetId', 'createdAt'])
+        && data.userId == userId
+        && data.targetId == targetId
+        && isValidId(data.targetId)
+        && data.createdAt is timestamp;
+    }
+
+    function isValidRequest(data) {
+      return data.keys().hasAll([
+          'studentUid', 'ownerUid', 'listingId', 'listingTitle',
+          'locality', 'rent', 'studentName', 'status', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'studentUid', 'ownerUid', 'listingId', 'listingTitle',
+          'locality', 'rent', 'studentName', 'status', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.studentUid)
+        && isValidId(data.ownerUid)
+        && isValidId(data.listingId)
+        && isBoundedString(data.listingTitle, 2, 120)
+        && isBoundedString(data.locality, 2, 80)
+        && data.rent is number && data.rent >= 500 && data.rent <= 200000
+        && isBoundedString(data.studentName, 1, 80)
+        && data.status in ['Sent', 'Accepted', 'Visit Scheduled', 'Declined']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidConversation(data) {
+      return data.keys().hasAll([
+          'memberAUid', 'memberBUid', 'memberAName', 'memberBName',
+          'memberAInitials', 'memberBInitials', 'memberATone', 'memberBTone',
+          'subtitle', 'lastMessageText', 'blockedBy', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'memberAUid', 'memberBUid', 'memberAName', 'memberBName',
+          'memberAInitials', 'memberBInitials', 'memberATone', 'memberBTone',
+          'subtitle', 'listingId', 'listingBanner', 'lastMessageText',
+          'blockedBy', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.memberAUid)
+        && isValidId(data.memberBUid)
+        && isBoundedString(data.memberAName, 1, 80)
+        && isBoundedString(data.memberBName, 1, 80)
+        && isBoundedString(data.memberAInitials, 1, 4)
+        && isBoundedString(data.memberBInitials, 1, 4)
+        && data.memberATone in ['primary', 'secondary', 'success']
+        && data.memberBTone in ['primary', 'secondary', 'success']
+        && isBoundedString(data.subtitle, 0, 120)
+        && (!('listingId' in data) || isBoundedString(data.listingId, 0, 128))
+        && (!('listingBanner' in data) || isBoundedString(data.listingBanner, 0, 140))
+        && isBoundedString(data.lastMessageText, 0, 300)
+        && isBoundedString(data.blockedBy, 0, 128)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidMessage(data) {
+      return data.keys().hasAll(['senderUid', 'text', 'createdAt'])
+        && data.keys().hasOnly(['senderUid', 'text', 'createdAt'])
+        && isValidId(data.senderUid)
+        && isBoundedString(data.text, 1, 1500)
+        && data.createdAt is timestamp;
+    }
+
+    function isValidReport(data) {
+      return data.keys().hasAll(['reporterUid', 'subject', 'category', 'reason', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['reporterUid', 'subject', 'category', 'reason', 'targetId', 'status', 'createdAt', 'updatedAt'])
+        && isValidId(data.reporterUid)
+        && isBoundedString(data.subject, 2, 120)
+        && data.category in ['Listing', 'User']
+        && isBoundedString(data.reason, 4, 500)
+        && (!('targetId' in data) || isBoundedString(data.targetId, 0, 128))
+        && data.status in ['Open', 'Resolved', 'Dismissed']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // ---- Users (Private PII) ----
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isVerified()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && (!('verified' in incoming()) || incoming().verified == false || isAdmin())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerified()
+        && isValidId(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == existing().createdAt
+        && incoming().uid == existing().uid
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (isOwner(userId) && incoming().diff(existing()).affectedKeys().hasOnly([
+            'name', 'phone', 'role', 'college', 'course', 'graduationYear',
+            'gender', 'city', 'hub', 'budget', 'preferredAccommodation',
+            'moveInDate', 'foodPreference', 'habits', 'avatarUrl', 'updatedAt'
+          ]))
+        );
+      allow delete: if isValidId(userId) && isAdmin();
+
+      match /savedListings/{listingId} {
+        allow get: if isValidId(userId) && isValidId(listingId) && (isOwner(userId) || isAdmin());
+        allow list: if isValidId(userId) && (isOwner(userId) || isAdmin());
+        allow create: if isVerified()
+          && isValidId(userId)
+          && isValidId(listingId)
+          && isOwner(userId)
+          && isValidSavedItem(incoming(), userId, listingId)
+          && incoming().createdAt == request.time
+          && exists(/databases/$(database)/documents/listings/$(listingId));
+        allow delete: if isVerified() && isValidId(userId) && isValidId(listingId) && (isOwner(userId) || isAdmin());
+      }
+
+      match /savedRoommates/{roommateId} {
+        allow get: if isValidId(userId) && isValidId(roommateId) && (isOwner(userId) || isAdmin());
+        allow list: if isValidId(userId) && (isOwner(userId) || isAdmin());
+        allow create: if isVerified()
+          && isValidId(userId)
+          && isValidId(roommateId)
+          && isOwner(userId)
+          && isValidSavedItem(incoming(), userId, roommateId)
+          && incoming().createdAt == request.time;
+        allow delete: if isVerified() && isValidId(userId) && isValidId(roommateId) && (isOwner(userId) || isAdmin());
+      }
+    }
+
+    // ---- Property Listings ----
+    match /listings/{listingId} {
+      allow get: if isValidId(listingId) && (
+        existing().moderationStatus == 'Approved' ||
+        isAdmin() ||
+        (isSignedIn() && existing().ownerUid == request.auth.uid)
+      );
+      allow list: if existing().moderationStatus == 'Approved'
+        || isAdmin()
+        || (isSignedIn() && existing().ownerUid == request.auth.uid);
+      allow create: if isVerified()
+        && isValidId(listingId)
+        && isValidListing(incoming())
+        && incoming().ownerUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (incoming().moderationStatus == 'Pending Review' || isAdmin());
+      allow update: if isVerified()
+        && isValidId(listingId)
+        && isValidListing(incoming())
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Tier 1: Admin moderation action
+          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly([
+            'moderationStatus', 'badgeText', 'badgeTone', 'featured', 'updatedAt'
+          ])) ||
+          // Tier 2: Owner editing their own listing (cannot self-approve)
+          (existing().ownerUid == request.auth.uid
+            && incoming().moderationStatus == existing().moderationStatus
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'title', 'shortTitle', 'rent', 'deposit', 'address',
+              'availabilityText', 'roomSummary', 'description', 'amenities',
+              'houseRules', 'moveInDate', 'images', 'updatedAt'
+            ]))
+        );
+      allow delete: if isVerified() && isValidId(listingId) && (isAdmin() || existing().ownerUid == request.auth.uid);
+    }
+
+    // ---- Public Opt-in Roommate Cards ----
+    match /roommates/{userId} {
+      allow get: if isValidId(userId) && isSignedIn() && (existing().listed == true || isOwner(userId) || isAdmin());
+      allow list: if isSignedIn() && (existing().listed == true || existing().userId == request.auth.uid || isAdmin());
+      allow create: if isVerified()
+        && isValidId(userId)
+        && (isOwner(userId) || isAdmin())
+        && isValidRoommate(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerified()
+        && isValidId(userId)
+        && isValidRoommate(incoming(), userId)
+        && incoming().userId == existing().userId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (isOwner(userId) && incoming().diff(existing()).affectedKeys().hasOnly([
+            'name', 'college', 'course', 'sharedCount', 'bio', 'budgetRange',
+            'area', 'moveIn', 'food', 'tags', 'filterKeys', 'initials',
+            'tone', 'avatarUrl', 'listed', 'updatedAt'
+          ]))
+        );
+      allow delete: if isVerified() && isValidId(userId) && (isOwner(userId) || isAdmin());
+    }
+
+    // ---- Accommodation Requests ----
+    match /requests/{requestId} {
+      allow get: if isValidId(requestId) && isSignedIn() && (
+        existing().studentUid == request.auth.uid ||
+        existing().ownerUid == request.auth.uid ||
+        isAdmin()
+      );
+      allow list: if isSignedIn() && (
+        existing().studentUid == request.auth.uid ||
+        existing().ownerUid == request.auth.uid ||
+        isAdmin()
+      );
+      allow create: if isVerified()
+        && isValidId(requestId)
+        && isValidRequest(incoming())
+        && incoming().studentUid == request.auth.uid
+        && incoming().status == 'Sent'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && exists(/databases/$(database)/documents/listings/$(incoming().listingId))
+        && get(/databases/$(database)/documents/listings/$(incoming().listingId)).data.ownerUid == incoming().ownerUid;
+      allow update: if isVerified()
+        && isValidId(requestId)
+        && isValidRequest(incoming())
+        && incoming().studentUid == existing().studentUid
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().listingId == existing().listingId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (existing().ownerUid == request.auth.uid
+            && existing().status != 'Declined'
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']))
+        );
+      allow delete: if isVerified() && isValidId(requestId) && (existing().studentUid == request.auth.uid || isAdmin());
+    }
+
+    // ---- Conversations & Messages ----
+    match /conversations/{conversationId} {
+      allow get: if isValidId(conversationId) && isSignedIn() && (
+        existing().memberAUid == request.auth.uid ||
+        existing().memberBUid == request.auth.uid ||
+        isAdmin()
+      );
+      allow list: if isSignedIn() && (
+        existing().memberAUid == request.auth.uid ||
+        existing().memberBUid == request.auth.uid ||
+        isAdmin()
+      );
+      allow create: if isVerified()
+        && isValidId(conversationId)
+        && isValidConversation(incoming())
+        && (incoming().memberAUid == request.auth.uid || incoming().memberBUid == request.auth.uid)
+        && incoming().blockedBy == ''
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerified()
+        && isValidId(conversationId)
+        && isValidConversation(incoming())
+        && incoming().memberAUid == existing().memberAUid
+        && incoming().memberBUid == existing().memberBUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          ((existing().memberAUid == request.auth.uid || existing().memberBUid == request.auth.uid)
+            && (
+              incoming().diff(existing()).affectedKeys().hasOnly(['lastMessageText', 'updatedAt']) ||
+              (incoming().diff(existing()).affectedKeys().hasOnly(['blockedBy', 'updatedAt'])
+                && (incoming().blockedBy == request.auth.uid || (existing().blockedBy == request.auth.uid && incoming().blockedBy == '')))
+            ))
+        );
+      allow delete: if isValidId(conversationId) && isAdmin();
+
+      match /messages/{messageId} {
+        allow get: if isValidId(conversationId) && isValidId(messageId) && isSignedIn() && (
+          get(/databases/$(database)/documents/conversations/$(conversationId)).data.memberAUid == request.auth.uid ||
+          get(/databases/$(database)/documents/conversations/$(conversationId)).data.memberBUid == request.auth.uid ||
+          isAdmin()
+        );
+        allow list: if isValidId(conversationId) && isSignedIn() && (
+          get(/databases/$(database)/documents/conversations/$(conversationId)).data.memberAUid == request.auth.uid ||
+          get(/databases/$(database)/documents/conversations/$(conversationId)).data.memberBUid == request.auth.uid ||
+          isAdmin()
+        );
+        allow create: if isVerified()
+          && isValidId(conversationId)
+          && isValidId(messageId)
+          && isValidMessage(incoming())
+          && incoming().senderUid == request.auth.uid
+          && incoming().createdAt == request.time
+          && get(/databases/$(database)/documents/conversations/$(conversationId)).data.blockedBy == ''
+          && (
+            get(/databases/$(database)/documents/conversations/$(conversationId)).data.memberAUid == request.auth.uid ||
+            get(/databases/$(database)/documents/conversations/$(conversationId)).data.memberBUid == request.auth.uid
+          );
+        allow update, delete: if isValidId(conversationId) && isValidId(messageId) && isAdmin();
+      }
+    }
+
+    // ---- Safety & Moderation Reports ----
+    match /reports/{reportId} {
+      allow get: if isValidId(reportId) && isSignedIn() && (existing().reporterUid == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (existing().reporterUid == request.auth.uid || isAdmin());
+      allow create: if isVerified()
+        && isValidId(reportId)
+        && isValidReport(incoming())
+        && incoming().reporterUid == request.auth.uid
+        && incoming().status == 'Open'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerified()
+        && isValidId(reportId)
+        && isValidReport(incoming())
+        && isAdmin()
+        && incoming().reporterUid == existing().reporterUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
+      allow delete: if isValidId(reportId) && isAdmin();
+    }
+
+    // ---- Admins Lookup (Read-only from client; managed server-side / console) ----
+    match /admins/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list, write: if false;
+    }
+  }
+}

@@ -1,0 +1,324 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore — CampusStay</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d0e157f848c052b0===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#315CDB',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EFF0FF',
+        'on-primary-container': '#00277F',
+        'secondary': '#8B5CF6',
+        'on-secondary': '#0F0F0F',
+        'secondary-container': '#F6EDFF',
+        'on-secondary-container': '#3C0091',
+        'background': '#F7F8FC',
+        'on-background': '#172033',
+        'surface': '#FFFFFF',
+        'on-surface': '#172033',
+        'surface-container-low': '#F1F3FA',
+        'surface-container': '#E8ECF7',
+        'on-surface-variant': '#555E74',
+        'muted': '#7B8498',
+        'outline': '#CBD2E6',
+        'outline-variant': '#E2E6F2',
+        'success': '#16A36A',
+        'on-success': '#282828',
+        'success-container': '#E6F7EF',
+        'on-success-container': '#0C5C3B',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#991B1B',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-background flex flex-col pb-24">
+
+    <!-- Top App Bar (Shell Parity) -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <div class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">roofing</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Explore stays</span>
+          <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Pune · All Colleges</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <button id="toggle-filters-btn" type="button" aria-label="Toggle advanced filters" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-md">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+          <span>Filters</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Advanced Filter Drawer -->
+    <section id="filter-drawer" class="bg-surface border-b border-outline-variant px-page-margin py-gutter-md flex flex-col gap-gutter-md">
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-variant">City</span>
+          <select class="w-full rounded-md border border-outline-variant bg-surface px-gutter-sm py-gutter-xs text-body-sm text-on-surface">
+            <option selected>Pune</option>
+            <option>Bengaluru</option>
+            <option>Delhi NCR</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-variant">College</span>
+          <select class="w-full rounded-md border border-outline-variant bg-surface px-gutter-sm py-gutter-xs text-body-sm text-on-surface">
+            <option selected>All Colleges</option>
+            <option>Symbiosis Viman Nagar</option>
+            <option>MIT-WPU Kothrud</option>
+            <option>COEP Tech</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="grid grid-cols-3 gap-gutter-sm">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-variant">Min Rent</span>
+          <input type="text" value="₹6,000" class="w-full rounded-md border border-outline-variant bg-surface px-gutter-sm py-gutter-xs font-mono text-mono-sm text-on-surface">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-variant">Max Rent</span>
+          <input type="text" value="₹15,000" class="w-full rounded-md border border-outline-variant bg-surface px-gutter-sm py-gutter-xs font-mono text-mono-sm text-on-surface">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-variant">Max Distance</span>
+          <select class="w-full rounded-md border border-outline-variant bg-surface px-gutter-sm py-gutter-xs text-body-sm text-on-surface">
+            <option>1 km</option>
+            <option selected>3 km</option>
+            <option>5 km</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm overflow-x-auto no-scrollbar">
+        <button type="button" data-type="all" class="type-chip shrink-0 px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-md">All Types</button>
+        <button type="button" data-type="flat" class="type-chip shrink-0 px-gutter-md py-gutter-xs rounded-full bg-surface border border-outline-variant text-on-surface font-label text-label-md">Shared Flat</button>
+        <button type="button" data-type="pg" class="type-chip shrink-0 px-gutter-md py-gutter-xs rounded-full bg-surface border border-outline-variant text-on-surface font-label text-label-md">PG / Hostel</button>
+        <button type="button" data-type="single" class="type-chip shrink-0 px-gutter-md py-gutter-xs rounded-full bg-surface border border-outline-variant text-on-surface font-label text-label-md">Single Room</button>
+      </div>
+
+      <div class="flex flex-wrap gap-gutter-xs">
+        <span class="px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Furnished</span>
+        <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-low text-on-surface font-label text-label-sm">Wi-Fi</span>
+        <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-low text-on-surface font-label text-label-sm">AC</span>
+        <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-low text-on-surface font-label text-label-sm">Move-in: Jan 2027</span>
+        <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-low text-on-surface font-label text-label-sm">Co-ed / Any</span>
+      </div>
+    </section>
+
+    <main class="flex flex-col gap-gutter-lg px-page-margin pt-gutter-lg">
+      <div class="flex items-center justify-between">
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Showing <span class="font-semibold text-on-surface">3 verified stays</span></p>
+        <span class="font-label text-label-sm text-primary">Sort: Nearest first</span>
+      </div>
+
+      <!-- Listing 1 -->
+      <a href="../property-details/PropertyDetails.html" data-prop-type="flat" class="explore-card bg-surface border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-md shadow-[0_4px_16px_-4px_rgba(23,32,51,0.06)]">
+        <div class="relative overflow-hidden rounded-md bg-surface-container-low aspect-[16/10]">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDr4spYYEf12AlbN3jHl0Z8gRb7mjUZhI_OHQTNGMw0D11syXOILxAtR6rxN7mN823kH5o9leeyd7yopN0kA-runxYrMPmIAy9sWnk3KFKoYu5LW54V2wklorNBjDmeJK7oxwxB1tWFaM95dyRKAmPwMmLcOoKpj8Bpsa_r97hAaNDUhdhZQN9oTboBqdcqdxS9p5sp_pH7hciF5uY-hKhHi2EDi6_o79wspy4h-s7E4F2huRHrUawjKjk4kUDA0A" alt="2BHK Furnished Flat in Viman Nagar" class="w-full h-full object-cover" data-stitch-original-src="46dd9325c2dadc93===../../images/prop_viman_nagar_flat.jpg">
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">2BHK Furnished Flat</h2>
+            <span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">₹11,500/mo</span>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Viman Nagar · 0.6 km from Symbiosis</p>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="bg-success-container text-on-success-container px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm">ID Verified</span>
+          <span class="font-body text-body-sm text-on-surface-variant">Shared Room · Furnished</span>
+        </div>
+      </a>
+
+      <!-- Listing 2 -->
+      <a href="../property-details/PropertyDetails.html" data-prop-type="pg" class="explore-card bg-surface border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-md shadow-[0_4px_16px_-4px_rgba(23,32,51,0.06)]">
+        <div class="relative overflow-hidden rounded-md bg-surface-container-low aspect-[16/10]">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrD4pJgnsTi2uUY9oWZL5Tj-8kJ-ZiKxy1bgYYiTuzpBXeCXoipV0nQqHE3kao7j79VTkJTAwqzMU75qu87U9mC0evkOFnNXdOvOpbzK9Adgwcj9LNwprVDqobHbnOaBYyUxw3GU8Wc538cvyARAWyQNrzbvGr8uJ98wBe2Gudv5wYeub72ayQUM5wZg88uHGWzZ9B-_bz8zWD3PC5-5xHp5FFgYUo9W_dCCecWT5ZniL6QKCk9b0SSrow" alt="Scholar Nest Twin PG in Kothrud" class="w-full h-full object-cover" data-stitch-original-src="dd6b5e9ec6e9af8a===../../images/prop_kothrud_pg.jpg">
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Scholar Nest Twin PG</h2>
+            <span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">₹8,500/mo</span>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Kothrud · 0.8 km from MIT-WPU</p>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="bg-success-container text-on-success-container px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm">Meals Included</span>
+          <span class="font-body text-body-sm text-on-surface-variant">Twin Sharing · Wi-Fi</span>
+        </div>
+      </a>
+
+      <!-- Listing 3 -->
+      <a href="../property-details/PropertyDetails.html" data-prop-type="single" class="explore-card bg-surface border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-md shadow-[0_4px_16px_-4px_rgba(23,32,51,0.06)]">
+        <div class="relative overflow-hidden rounded-md bg-surface-container-low aspect-[16/10]">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDCWBPMcJcJxwy8dYzrAUmwADIRNiOcwvmA_fulXkDsJkI9LWhheSZjFvwAy_MPuVuib4coGR-oDjXQS6jeVDaPKtvZatbqkSvpIczMifRej8wvJPaQM1RW7X6KHa8huJf01S_nVqprqCtBreqWVrMJv_XG2d5Q5ei8kupnHw_ancG3cdh0IsWJowQi4w2zMuqsm0REh-9j9XFcF91cO15uU5aJhU5l8sEDPg61vW-xnY7_x_JU54yAPdsj" alt="Private Room in 3BHK near COEP Tech" class="w-full h-full object-cover" data-stitch-original-src="d09eea942ec828ef===../../images/prop_baner_shared.jpg">
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Private Room in 3BHK</h2>
+            <span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">₹9,800/mo</span>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Shivajinagar · 1.1 km from COEP Tech</p>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="bg-secondary-container text-on-secondary-container px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm">2 Flatmates</span>
+          <span class="font-body text-body-sm text-on-surface-variant">Single Room · Balcony</span>
+        </div>
+      </a>
+    </main>
+
+    <!-- Bottom Navigation Bar (5 primary tabs) -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 inset-x-0 z-30 max-w-md mx-auto bg-surface border-t border-outline-variant px-gutter-xs py-gutter-sm">
+      <ul class="grid grid-cols-5 items-center">
+        <li>
+          <a href="../home/Home.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="../explore/Explore.html" aria-current="page" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-primary">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">explore</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Explore</span>
+          </a>
+        </li>
+        <li>
+          <a href="../roommates/Roommates.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">group</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Roommates</span>
+          </a>
+        </li>
+        <li>
+          <a href="../messages/Messages.html" class="relative flex flex-col items-center gap-gutter-xs py-gutter-xs text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">chat_bubble</span>
+            <span class="absolute top-1 right-5 w-2 h-2 rounded-full bg-secondary"></span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Messages</span>
+          </a>
+        </li>
+        <li>
+          <a href="../profile/Profile.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      var toggleBtn = document.getElementById('toggle-filters-btn');
+      var drawer = document.getElementById('filter-drawer');
+      if (toggleBtn && drawer) {
+        toggleBtn.addEventListener('click', function () {
+          drawer.hidden = !drawer.hidden;
+        });
+      }
+      var typeChips = document.querySelectorAll('.type-chip');
+      var cards = document.querySelectorAll('.explore-card');
+      typeChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var selected = chip.getAttribute('data-type');
+          typeChips.forEach(function (c) {
+            c.classList.remove('bg-primary', 'text-on-primary');
+            c.classList.add('bg-surface', 'border', 'border-outline-variant', 'text-on-surface');
+          });
+          chip.classList.remove('bg-surface', 'border', 'border-outline-variant', 'text-on-surface');
+          chip.classList.add('bg-primary', 'text-on-primary');
+          cards.forEach(function (card) {
+            card.hidden = !(selected === 'all' || card.getAttribute('data-prop-type') === selected);
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,210 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #315CDB;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #EFF0FF;
+  --color-on-primary-container: #00277F;
+  --color-secondary: #8B5CF6;
+  --color-on-secondary: #FFFFFF;
+  --color-secondary-container: #F6EDFF;
+  --color-on-secondary-container: #3C0091;
+  --color-background: #F5F7FB;
+  --color-on-background: #121A2B;
+  --color-surface: #FFFFFF;
+  --color-on-surface: #121A2B;
+  --color-surface-container-low: #EFF2F8;
+  --color-surface-container: #E6EBF5;
+  --color-on-surface-variant: #4E586E;
+  --color-muted: #768096;
+  --color-outline: #C8D0E2;
+  --color-outline-variant: #E1E6F0;
+  --color-ink: #0F172A;
+  --color-ink-soft: #1B2640;
+  --color-success: #16A36A;
+  --color-on-success: #FFFFFF;
+  --color-success-container: #E6F7EF;
+  --color-on-success-container: #0C5C3B;
+  --color-warning: #D97706;
+  --color-on-warning: #FFFFFF;
+  --color-warning-container: #FEF3C7;
+  --color-on-warning-container: #92400E;
+  --color-error: #DC2626;
+  --color-on-error: #FFFFFF;
+  --color-error-container: #FEE2E2;
+  --color-on-error-container: #991B1B;
+
+  --font-display: "Red Hat Text", ui-sans-serif, system-ui, sans-serif;
+  --font-headline: "Red Hat Text", ui-sans-serif, system-ui, sans-serif;
+  --font-title: "Red Hat Text", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-label: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Spline Sans Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 28px -10px rgba(15, 23, 42, 0.08);
+  --shadow-card-hover: 0 6px 14px -4px rgba(15, 23, 42, 0.07), 0 22px 42px -14px rgba(15, 23, 42, 0.14);
+  --shadow-card-subtle: 0 1px 2px rgba(15, 23, 42, 0.03), 0 6px 16px -6px rgba(15, 23, 42, 0.06);
+  --shadow-floating: 0 4px 14px rgba(15, 23, 42, 0.16);
+  --shadow-primary: 0 2px 6px rgba(49, 92, 219, 0.24), 0 10px 24px -6px rgba(49, 92, 219, 0.36);
+  --shadow-ink: 0 16px 40px -16px rgba(15, 23, 42, 0.42);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-background);
+    color: var(--color-on-background);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overscroll-behavior-y: contain;
+    padding-top: env(safe-area-inset-top);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+    background-image:
+      radial-gradient(ellipse 68% 42% at 18% -6%, rgba(49, 92, 219, 0.07), transparent 68%),
+      radial-gradient(ellipse 56% 36% at 88% 0%, rgba(139, 92, 246, 0.055), transparent 66%);
+    background-repeat: no-repeat;
+  }
+
+  ::selection {
+    background-color: rgba(49, 92, 219, 0.16);
+    color: #00277f;
+  }
+
+  button,
+  a,
+  select,
+  input,
+  textarea {
+    touch-action: manipulation;
+    &:focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 2px;
+    }
+  }
+}
+
+/* Promote sticky/fixed chrome and interactive overlays onto dedicated GPU layers for 120Hz scrolling */
+.gpu-layer {
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+/* Gallery photo framing with crisp inner hairline */
+.photo-frame {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-surface-container-low);
+  box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.06);
+}
+
+.photo-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.06);
+  pointer-events: none;
+}
+
+/* Deep editorial ink card for high-contrast section rhythm */
+.ink-panel {
+  background:
+    radial-gradient(ellipse 90% 80% at 92% -10%, rgba(49, 92, 219, 0.34), transparent 62%),
+    radial-gradient(ellipse 65% 65% at 5% 110%, rgba(139, 92, 246, 0.22), transparent 62%),
+    linear-gradient(160deg, #11192C 0%, #0D1424 100%);
+  box-shadow: var(--shadow-ink);
+}
+
+/* Compositor-only tactile card elevation for 120Hz responsiveness */
+.interactive-card {
+  transition:
+    transform 200ms var(--ease-out-expo),
+    box-shadow 200ms var(--ease-out-expo),
+    border-color 180ms ease;
+}
+
+.interactive-card:hover {
+  transform: translate3d(0, -3px, 0);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.interactive-card:active {
+  transform: translate3d(0, 0, 0) scale(0.99);
+}
+
+/* Subtle primary action depth */
+.btn-primary-elevated {
+  box-shadow: var(--shadow-primary);
+  transition:
+    transform 170ms var(--ease-out-expo),
+    opacity 160ms ease,
+    box-shadow 190ms var(--ease-out-expo);
+}
+
+.btn-primary-elevated:hover {
+  opacity: 0.96;
+  transform: translate3d(0, -1px, 0);
+  box-shadow: 0 4px 10px rgba(49, 92, 219, 0.28), 0 14px 28px -8px rgba(49, 92, 219, 0.42);
+}
+
+.btn-primary-elevated:active {
+  transform: translate3d(0, 0, 0) scale(0.985);
+}
+
+/* Crisp directional arrow hover nudge */
+.arrow-nudge {
+  transition: transform 180ms var(--ease-out-expo);
+}
+
+.group:hover .arrow-nudge,
+button:hover > .arrow-nudge {
+  transform: translate3d(3px, 0, 0);
+}
+
+/* Crisp compositor-only screen transition */
+@keyframes screenEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.screen-enter {
+  animation: screenEnter 220ms var(--ease-out-expo);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

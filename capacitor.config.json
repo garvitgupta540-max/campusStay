@@ -1,0 +1,22 @@
+{
+  "appId": "in.campusstay.app",
+  "appName": "CampusStay",
+  "webDir": "dist",
+  "backgroundColor": "#F5F7FB",
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1200,
+      "launchAutoHide": true,
+      "backgroundColor": "#315CDB",
+      "androidSplashResourceName": "splash",
+      "showSpinner": false
+    },
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#315CDB"
+    }
+  }
+}

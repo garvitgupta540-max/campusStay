@@ -1,0 +1,6 @@
+{
+  "name": "CampusStay",
+  "description": "Verified student homes, PGs, and compatible flatmates near your campus across Pune, Bengaluru, and Delhi NCR.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
