@@ -105,7 +105,7 @@ export function MessagesScreen({
   };
 
   return (
-    <div className="min-h-screen bg-background pb-[64px] lg:pb-0 lg:h-[calc(100vh-64px)] flex flex-col">
+    <div className="min-h-screen bg-background pb-[calc(64px+env(safe-area-inset-bottom))] lg:pb-0 lg:h-[calc(100vh-64px)] flex flex-col">
       <div className="flex-1 w-full max-w-7xl mx-auto lg:px-6 lg:py-6 grid grid-cols-1 lg:grid-cols-12 lg:gap-6 min-h-0">
         {/* Conversation List (Desktop Sidebar + Mobile Toggleable List) */}
         <aside

@@ -6,6 +6,9 @@ on:
     branches:
       - main
 
+permissions:
+  contents: write
+
 jobs:
   build-apk:
     runs-on: ubuntu-latest
@@ -53,3 +56,17 @@ jobs:
           name: CampusStay-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+
+      - name: Publish APK Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(grep -oP 'versionName "\K[^"]+' android/app/build.gradle | head -n 1)
+          TAG="v${VERSION}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "android/app/build/outputs/apk/debug/app-debug.apk" --clobber
+          else
+            gh release create "$TAG" "android/app/build/outputs/apk/debug/app-debug.apk#CampusStay-${TAG}-debug.apk" \
+              --title "CampusStay Android APK ${TAG}" \
+              --notes "Automated build of CampusStay (${TAG}) from commit ${GITHUB_SHA::7}."
+          fi

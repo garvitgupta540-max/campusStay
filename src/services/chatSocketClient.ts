@@ -1,3 +1,4 @@
+import { Capacitor } from '@capacitor/core';
 import type { ChatMessage } from '../types';
 
 export type ChatConnectionState = 'connecting' | 'connected' | 'reconnecting';
@@ -184,6 +185,10 @@ class ChatSocketClient {
 
   private openSocket(): void {
     if (this.disposed || typeof window === 'undefined') return;
+    if (Capacitor.isNativePlatform()) {
+      // No local WebSocket server is bundled inside the standalone mobile APK
+      return;
+    }
     if (this.ws && (this.ws.readyState === WebSocket.OPEN || this.ws.readyState === WebSocket.CONNECTING)) {
       return;
     }

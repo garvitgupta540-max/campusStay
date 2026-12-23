@@ -127,7 +127,7 @@ export function AuthScreen({
   };
 
   return (
-    <div className="min-h-[100dvh] bg-background flex flex-col justify-center px-4 pt-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] lg:py-12">
+    <div className="min-h-screen bg-background flex flex-col justify-center px-4 pt-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] lg:py-12">
       <div className="w-full max-w-md mx-auto flex flex-col gap-6">
         {/* Top Back Bar */}
         <header className="flex items-center justify-between gap-2">

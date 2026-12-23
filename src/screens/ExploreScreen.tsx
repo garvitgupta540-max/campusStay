@@ -31,7 +31,9 @@ export function ExploreScreen({
   initialType = 'all',
   initialQuery = '',
 }: ExploreScreenProps) {
-  const [filtersOpen, setFiltersOpen] = useState(true);
+  const [filtersOpen, setFiltersOpen] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 1024 : true
+  );
   const [city, setCity] = useState('Pune');
   const [campus, setCampus] = useState<CampusKey>(initialCampus);
   const [minRent, setMinRent] = useState(6000);
