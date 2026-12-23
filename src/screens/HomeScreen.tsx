@@ -75,7 +75,7 @@ export function HomeScreen({
   return (
     <div className="min-h-screen bg-background pb-36 lg:pb-12">
       {/* Mobile Compact App Bar */}
-      <header className="gpu-layer lg:hidden sticky top-0 z-20 bg-surface/95 backdrop-blur-md border-b border-outline-variant px-4 py-2.5 flex items-center justify-between gap-2">
+      <header className="gpu-layer lg:hidden sticky top-0 z-20 bg-surface border-b border-outline-variant px-3 py-2.5 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2.5 min-w-0">
           <div className="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
             <Home className="w-[18px] h-[18px]" aria-hidden="true" />
@@ -176,7 +176,7 @@ export function HomeScreen({
         </div>
       )}
 
-      <main className="max-w-7xl mx-auto px-4 lg:px-6 pt-5 lg:pt-8 flex flex-col gap-6 lg:gap-9">
+      <main className="max-w-7xl mx-auto px-3 lg:px-6 pt-4 lg:pt-8 flex flex-col gap-5 lg:gap-9">
         {/* Hero Greeting + Search Strip */}
         <section className="flex flex-col gap-5 lg:gap-6 overflow-x-clip">
           <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
@@ -233,7 +233,7 @@ export function HomeScreen({
 
           {/* College Discovery Tabs */}
           <div
-            className="flex items-center gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 lg:mx-0 lg:px-0"
+            className="flex items-center gap-2 overflow-x-auto no-scrollbar -mx-3 px-3 lg:mx-0 lg:px-0"
             role="tablist"
             aria-label="Filter by college"
           >

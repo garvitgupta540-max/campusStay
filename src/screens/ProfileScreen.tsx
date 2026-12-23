@@ -80,7 +80,7 @@ export function ProfileScreen({
   return (
     <div className="min-h-screen bg-background pb-24 lg:pb-12">
       {/* Mobile Header */}
-      <header className="gpu-layer lg:hidden sticky top-0 z-20 bg-surface border-b border-outline-variant px-4 py-3 flex items-center justify-between">
+      <header className="gpu-layer lg:hidden sticky top-0 z-20 bg-surface border-b border-outline-variant px-3 py-3 flex items-center justify-between">
         <h1 className="font-headline text-xl font-bold text-on-surface">Profile</h1>
         <button
           type="button"
@@ -91,7 +91,7 @@ export function ProfileScreen({
         </button>
       </header>
 
-      <main className="max-w-3xl mx-auto px-4 lg:px-6 pt-5 lg:pt-8 flex flex-col gap-5">
+      <main className="max-w-3xl mx-auto px-3 lg:px-6 pt-4 lg:pt-8 flex flex-col gap-4 lg:gap-5">
         <div className="hidden lg:flex items-center justify-between">
           <h1 className="font-display text-3xl font-bold tracking-[-0.02em] text-on-surface">
             Your Profile

@@ -15,8 +15,8 @@
       "showSpinner": false
     },
     "StatusBar": {
-      "style": "DARK",
-      "backgroundColor": "#315CDB"
+      "style": "LIGHT",
+      "backgroundColor": "#FFFFFF"
     }
   }
 }

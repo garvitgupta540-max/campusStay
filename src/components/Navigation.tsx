@@ -113,7 +113,7 @@ export function MobileBottomNav({
   return (
     <nav
       aria-label="Primary navigation"
-      className="gpu-layer lg:hidden fixed bottom-0 inset-x-0 z-30 bg-surface/86 backdrop-blur-2xl border-t border-outline-variant/75 px-1 pt-1 pb-[max(0.375rem,env(safe-area-inset-bottom))]"
+      className="gpu-layer lg:hidden fixed bottom-0 inset-x-0 z-30 bg-surface border-t border-outline-variant/75 px-1 pt-1 pb-[max(0.375rem,env(safe-area-inset-bottom))]"
     >
       <ul className="grid grid-cols-5 items-center">
         {NAV_ITEMS.map(({ id, label, icon: Icon }) => {

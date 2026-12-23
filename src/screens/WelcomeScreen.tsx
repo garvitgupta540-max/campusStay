@@ -61,7 +61,7 @@ export function WelcomeScreen({
     ROLE_OPTIONS.find((item) => item.id === selectedRole) ?? ROLE_OPTIONS[0];
 
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center px-4 pt-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] lg:py-12">
+    <div className="min-h-screen bg-background flex items-center justify-center px-3 pt-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] lg:py-12">
       <div className="w-full max-w-md lg:max-w-5xl grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-12 items-stretch">
         {/* Brand & Hero */}
         <header className="flex flex-col justify-between gap-5 lg:gap-6">

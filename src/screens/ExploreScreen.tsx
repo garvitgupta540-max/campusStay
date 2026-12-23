@@ -89,7 +89,7 @@ export function ExploreScreen({
   return (
     <div className="min-h-screen bg-background pb-36 lg:pb-12">
       {/* Mobile Header */}
-      <header className="gpu-layer lg:hidden sticky top-0 z-20 bg-surface/95 backdrop-blur-md border-b border-outline-variant px-4 py-2.5 flex items-center justify-between gap-2">
+      <header className="gpu-layer lg:hidden sticky top-0 z-20 bg-surface border-b border-outline-variant px-3 py-2.5 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2.5 min-w-0">
           <div className="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
             <Home className="w-[18px] h-[18px]" aria-hidden="true" />
@@ -281,7 +281,7 @@ export function ExploreScreen({
         </aside>
 
         {/* Results Grid */}
-        <main className="lg:col-span-8 xl:col-span-9 px-4 lg:px-0 pt-5 lg:pt-0 flex flex-col gap-4 lg:gap-5">
+        <main className="lg:col-span-8 xl:col-span-9 px-3 lg:px-0 pt-4 lg:pt-0 flex flex-col gap-4 lg:gap-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="font-body text-sm text-on-surface-variant">
               Showing{' '}

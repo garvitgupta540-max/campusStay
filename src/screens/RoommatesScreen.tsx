@@ -37,7 +37,7 @@ export function RoommatesScreen({
   return (
     <div className="min-h-screen bg-background pb-24 lg:pb-12">
       {/* Mobile Header */}
-      <header className="gpu-layer lg:hidden sticky top-0 z-20 bg-surface/95 backdrop-blur-md border-b border-outline-variant px-4 py-2.5 flex items-center justify-between gap-2">
+      <header className="gpu-layer lg:hidden sticky top-0 z-20 bg-surface border-b border-outline-variant px-3 py-2.5 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2.5">
           <div className="w-9 h-9 rounded-full bg-secondary text-white flex items-center justify-center shrink-0">
             <Users className="w-[18px] h-[18px]" aria-hidden="true" />
@@ -60,7 +60,7 @@ export function RoommatesScreen({
         </button>
       </header>
 
-      <main className="max-w-7xl mx-auto px-4 lg:px-6 pt-5 lg:pt-8 flex flex-col gap-5 lg:gap-6">
+      <main className="max-w-7xl mx-auto px-3 lg:px-6 pt-4 lg:pt-8 flex flex-col gap-4 lg:gap-6">
         <div className="hidden lg:flex items-end justify-between gap-6">
           <div className="flex flex-col gap-1">
             <h1 className="font-display text-3xl font-bold tracking-[-0.02em] text-on-surface">

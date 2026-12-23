@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowLeft, CheckCircle2, Loader2, ShieldCheck } from 'lucide-react';
 import {
   extractEmailDomain,
@@ -9,7 +9,7 @@ import {
 } from '../utils/collegeLookup';
 import type { UserProfile, UserRole } from '../types';
 
-type AuthTab = 'login' | 'register' | 'otp' | 'forgot';
+type AuthTab = 'login' | 'register' | 'forgot';
 
 interface AuthScreenProps {
   initialTab?: AuthTab;
@@ -47,11 +47,10 @@ export function AuthScreen({
   const [regPhone, setRegPhone] = useState('');
   const [regEmail, setRegEmail] = useState('');
   const [forgotId, setForgotId] = useState(user.phone);
-  const [otpDigits, setOtpDigits] = useState(['4', '8', '2', '9', '1', '6']);
-  const [resentNotice, setResentNotice] = useState(false);
+  const [forgotSent, setForgotSent] = useState(false);
+  const [regError, setRegError] = useState<string | null>(null);
   const [detectedCollege, setDetectedCollege] = useState<CollegeLookupResult | null>(null);
   const [lookupStatus, setLookupStatus] = useState<'idle' | 'loading' | 'found' | 'not-found'>('idle');
-  const otpRefs = useRef<(HTMLInputElement | null)[]>([]);
 
   const activeEmailInput = tab === 'register' ? regEmail : tab === 'login' ? loginId : '';
 
@@ -94,22 +93,39 @@ export function AuthScreen({
     onUpdateUser(patch);
   };
 
-  const handleOtpChange = (index: number, value: string) => {
-    const clean = value.replace(/\D/g, '').slice(-1);
-    const next = [...otpDigits];
-    next[index] = clean;
-    setOtpDigits(next);
-    if (clean && index < 5) {
-      otpRefs.current[index + 1]?.focus();
-    }
-  };
-
   const handleRegisterSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (regName.trim()) onUpdateUser({ name: regName.trim() });
-    if (regPhone.trim()) onUpdateUser({ phone: regPhone.trim() });
-    if (regEmail.trim()) applyCollegePatch(regEmail.trim());
-    setTab('otp');
+    const cleanName = regName.trim();
+    const cleanPhone = regPhone.trim();
+    const cleanEmail = regEmail.trim();
+    const digitCount = cleanPhone.replace(/\D/g, '').length;
+
+    if (!cleanName) {
+      setRegError('Please enter your full name.');
+      return;
+    }
+    if (!cleanPhone || digitCount < 10) {
+      setRegError('Please enter a valid mobile number (at least 10 digits).');
+      return;
+    }
+    if (!cleanEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      setRegError('Please enter a valid college email address.');
+      return;
+    }
+
+    setRegError(null);
+    const patch: Partial<UserProfile> = {
+      name: cleanName,
+      phone: cleanPhone,
+      email: cleanEmail,
+    };
+    if (detectedCollege) {
+      patch.college = detectedCollege.name;
+      if (detectedCollege.city) patch.city = detectedCollege.city;
+      if (detectedCollege.hub) patch.hub = detectedCollege.hub;
+    }
+    onUpdateUser(patch);
+    onProceedToOnboarding();
   };
 
   const handleGoogleClick = async () => {
@@ -127,7 +143,7 @@ export function AuthScreen({
   };
 
   return (
-    <div className="min-h-screen bg-background flex flex-col justify-center px-4 pt-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] lg:py-12">
+    <div className="min-h-screen bg-background flex flex-col justify-center px-3 pt-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] lg:py-12">
       <div className="w-full max-w-md mx-auto flex flex-col gap-6">
         {/* Top Back Bar */}
         <header className="flex items-center justify-between gap-2">
@@ -147,7 +163,7 @@ export function AuthScreen({
 
         {/* Mode Switcher */}
         <div
-          className="bg-surface-container-low p-1 rounded-xl grid grid-cols-3 gap-1"
+          className="bg-surface-container-low p-1 rounded-xl grid grid-cols-2 gap-1"
           role="tablist"
           aria-label="Authentication modes"
         >
@@ -155,7 +171,6 @@ export function AuthScreen({
             [
               { id: 'login', label: 'Log In' },
               { id: 'register', label: 'Sign Up' },
-              { id: 'otp', label: 'OTP Verify' },
             ] as const
           ).map((item) => {
             const active = tab === item.id;
@@ -165,7 +180,11 @@ export function AuthScreen({
                 type="button"
                 role="tab"
                 aria-selected={active}
-                onClick={() => setTab(item.id)}
+                onClick={() => {
+                  setTab(item.id);
+                  setRegError(null);
+                  setForgotSent(false);
+                }}
                 className={`py-2 rounded-lg font-label text-xs font-semibold transition-all whitespace-nowrap ${
                   active
                     ? 'bg-surface text-on-surface shadow-[0_1px_3px_rgba(23,32,51,0.08)]'
@@ -291,7 +310,7 @@ export function AuthScreen({
                 Create student account
               </h1>
               <p className="font-body text-sm text-on-surface-variant">
-                Verify your phone and optional .edu.in email for a trust badge.
+                Enter your full name, mobile number, and college email to get started.
               </p>
             </div>
 
@@ -325,12 +344,16 @@ export function AuthScreen({
             <form className="flex flex-col gap-4" onSubmit={handleRegisterSubmit}>
               <label className="flex flex-col gap-1.5">
                 <span className="font-label text-xs font-semibold text-on-surface">
-                  Full Name
+                  Full Name <span className="text-error">*</span>
                 </span>
                 <input
                   type="text"
+                  required
                   value={regName}
-                  onChange={(e) => setRegName(e.target.value)}
+                  onChange={(e) => {
+                    setRegName(e.target.value);
+                    if (regError) setRegError(null);
+                  }}
                   placeholder="e.g., Aarav Deshmukh"
                   className="w-full rounded-xl border border-outline-variant bg-surface px-3.5 py-2.5 text-sm text-on-surface placeholder:text-muted focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none"
                 />
@@ -338,12 +361,16 @@ export function AuthScreen({
 
               <label className="flex flex-col gap-1.5">
                 <span className="font-label text-xs font-semibold text-on-surface">
-                  Mobile Number (+91)
+                  Mobile Number (+91) <span className="text-error">*</span>
                 </span>
                 <input
                   type="tel"
+                  required
                   value={regPhone}
-                  onChange={(e) => setRegPhone(e.target.value)}
+                  onChange={(e) => {
+                    setRegPhone(e.target.value);
+                    if (regError) setRegError(null);
+                  }}
                   placeholder="+91 98204 51290"
                   className="w-full rounded-xl border border-outline-variant bg-surface px-3.5 py-2.5 text-sm text-on-surface font-mono tabular-nums placeholder:text-muted focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none"
                 />
@@ -351,12 +378,16 @@ export function AuthScreen({
 
               <label className="flex flex-col gap-1.5">
                 <span className="font-label text-xs font-semibold text-on-surface">
-                  College Email (Auto-detects your campus)
+                  College Email <span className="text-error">*</span>
                 </span>
                 <input
                   type="email"
+                  required
                   value={regEmail}
-                  onChange={(e) => setRegEmail(e.target.value)}
+                  onChange={(e) => {
+                    setRegEmail(e.target.value);
+                    if (regError) setRegError(null);
+                  }}
                   placeholder="name@college.edu.in"
                   className="w-full rounded-xl border border-outline-variant bg-surface px-3.5 py-2.5 text-sm text-on-surface placeholder:text-muted focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none"
                 />
@@ -382,64 +413,19 @@ export function AuthScreen({
                 )}
               </label>
 
+              {regError && (
+                <p role="alert" className="text-xs font-medium text-error bg-error-container/60 rounded-lg px-3 py-2">
+                  {regError}
+                </p>
+              )}
+
               <button
                 type="submit"
                 className="w-full min-h-[46px] inline-flex items-center justify-center bg-primary text-on-primary px-5 py-3 rounded-xl font-label text-sm font-semibold hover:opacity-95 active:scale-[0.98] transition-all"
               >
-                Send OTP &amp; Continue
+                Create Account &amp; Continue
               </button>
             </form>
-          </section>
-        )}
-
-        {/* OTP Panel */}
-        {tab === 'otp' && (
-          <section className="bg-surface border border-outline-variant rounded-2xl p-5 lg:p-6 flex flex-col gap-5 shadow-[var(--shadow-card)]">
-            <div className="flex flex-col gap-1">
-              <h1 className="font-headline text-2xl font-bold text-on-surface">
-                Enter 6-digit OTP
-              </h1>
-              <p className="font-body text-sm text-on-surface-variant">
-                Sent via SMS to <span className="font-mono tabular-nums">{user.phone}</span>
-              </p>
-            </div>
-
-            <div className="grid grid-cols-6 gap-2">
-              {otpDigits.map((digit, index) => (
-                <input
-                  key={index}
-                  ref={(el) => {
-                    otpRefs.current[index] = el;
-                  }}
-                  type="text"
-                  inputMode="numeric"
-                  maxLength={1}
-                  value={digit}
-                  aria-label={`OTP digit ${index + 1}`}
-                  onChange={(e) => handleOtpChange(index, e.target.value)}
-                  className="w-full h-12 text-center font-mono text-lg font-medium rounded-xl border border-primary bg-surface text-on-surface tabular-nums focus:ring-2 focus:ring-primary-container focus:outline-none"
-                />
-              ))}
-            </div>
-
-            <div className="flex items-center justify-between text-xs text-on-surface-variant">
-              <span>{resentNotice ? 'New code sent to your mobile' : "Didn't receive it?"}</span>
-              <button
-                type="button"
-                onClick={() => setResentNotice(true)}
-                className="font-label font-semibold text-primary hover:underline"
-              >
-                {resentNotice ? 'Resend again' : 'Resend in 24s'}
-              </button>
-            </div>
-
-            <button
-              type="button"
-              onClick={onProceedToOnboarding}
-              className="w-full min-h-[46px] inline-flex items-center justify-center bg-primary text-on-primary px-5 py-3 rounded-xl font-label text-sm font-semibold hover:opacity-95 active:scale-[0.98] transition-all"
-            >
-              Verify &amp; Set Up Profile
-            </button>
           </section>
         )}
 
@@ -451,7 +437,7 @@ export function AuthScreen({
                 Reset password
               </h1>
               <p className="font-body text-sm text-on-surface-variant">
-                We&apos;ll send a verification code to your registered phone or email.
+                We&apos;ll send a reset link to your registered phone or email.
               </p>
             </div>
             <label className="flex flex-col gap-1.5">
@@ -461,17 +447,35 @@ export function AuthScreen({
               <input
                 type="text"
                 value={forgotId}
-                onChange={(e) => setForgotId(e.target.value)}
+                onChange={(e) => {
+                  setForgotId(e.target.value);
+                  if (forgotSent) setForgotSent(false);
+                }}
                 placeholder="+91 98204 51290"
                 className="w-full rounded-xl border border-outline-variant bg-surface px-3.5 py-2.5 text-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none"
               />
             </label>
+            {forgotSent && (
+              <p className="text-xs font-medium text-on-success-container bg-success-container/70 rounded-lg px-3 py-2">
+                Reset instructions prepared for {forgotId || 'your account'}.
+              </p>
+            )}
             <button
               type="button"
-              onClick={() => setTab('otp')}
+              onClick={() => setForgotSent(true)}
               className="w-full min-h-[46px] inline-flex items-center justify-center bg-primary text-on-primary px-5 py-3 rounded-xl font-label text-sm font-semibold hover:opacity-95"
             >
-              Send Reset Code
+              Send Reset Link
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setForgotSent(false);
+                setTab('login');
+              }}
+              className="w-full text-center font-label text-xs font-semibold text-primary hover:underline"
+            >
+              Back to Log In
             </button>
           </section>
         )}
