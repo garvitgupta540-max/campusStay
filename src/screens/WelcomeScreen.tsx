@@ -61,7 +61,7 @@ export function WelcomeScreen({
     ROLE_OPTIONS.find((item) => item.id === selectedRole) ?? ROLE_OPTIONS[0];
 
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center px-4 py-6 lg:py-12">
+    <div className="min-h-[100dvh] bg-background flex items-center justify-center px-4 pt-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] lg:py-12">
       <div className="w-full max-w-md lg:max-w-5xl grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-12 items-stretch">
         {/* Brand & Hero */}
         <header className="flex flex-col justify-between gap-5 lg:gap-6">
@@ -176,16 +176,13 @@ export function WelcomeScreen({
               <span>{currentRole.ctaLabel}</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </button>
-            <p className="text-center font-body text-xs lg:text-sm text-on-surface-variant">
-              Already registered?{' '}
-              <button
-                type="button"
-                onClick={onLogin}
-                className="font-label font-semibold text-primary hover:underline"
-              >
-                Log in
-              </button>
-            </p>
+            <button
+              type="button"
+              onClick={onLogin}
+              className="w-full min-h-[46px] inline-flex items-center justify-center bg-surface border border-outline-variant text-on-surface px-5 py-2.5 rounded-xl font-label text-sm font-semibold hover:bg-surface-container-low transition-colors"
+            >
+              Already registered? Log in
+            </button>
           </footer>
         </div>
       </div>

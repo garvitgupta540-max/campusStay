@@ -30,6 +30,7 @@ interface ProfileScreenProps {
   onOpenShareFlat: () => void;
   onOpenAdmin: () => void;
   onOpenWebsite?: () => void;
+  onOpenLogin?: () => void;
   onGoogleSignIn: () => Promise<void>;
   onLogout: () => void;
 }
@@ -48,6 +49,7 @@ export function ProfileScreen({
   onOpenShareFlat,
   onOpenAdmin,
   onOpenWebsite,
+  onOpenLogin,
   onGoogleSignIn,
   onLogout,
 }: ProfileScreenProps) {
@@ -297,17 +299,34 @@ export function ProfileScreen({
               <span className="font-label text-sm font-semibold">Log Out</span>
             </button>
           ) : (
-            <button
-              type="button"
-              disabled={signingIn}
-              onClick={() => void handleSignInClick()}
-              className="w-full px-5 py-4 flex items-center gap-3.5 text-primary hover:bg-primary-container/30 transition-colors disabled:opacity-60"
-            >
-              <LogIn className="w-5 h-5" aria-hidden="true" />
-              <span className="font-label text-sm font-semibold">
-                {signingIn ? 'Signing in...' : 'Sign In with Google'}
-              </span>
-            </button>
+            <>
+              {onOpenLogin && (
+                <button
+                  type="button"
+                  onClick={onOpenLogin}
+                  className="w-full px-5 py-4 flex items-center justify-between text-primary hover:bg-primary-container/30 transition-colors"
+                >
+                  <div className="flex items-center gap-3.5">
+                    <LogIn className="w-5 h-5" aria-hidden="true" />
+                    <span className="font-label text-sm font-semibold">
+                      Log In / Create Account
+                    </span>
+                  </div>
+                  <ChevronRight className="w-4 h-4 text-primary" aria-hidden="true" />
+                </button>
+              )}
+              <button
+                type="button"
+                disabled={signingIn}
+                onClick={() => void handleSignInClick()}
+                className="w-full px-5 py-4 flex items-center gap-3.5 text-primary hover:bg-primary-container/30 transition-colors disabled:opacity-60"
+              >
+                <LogIn className="w-5 h-5" aria-hidden="true" />
+                <span className="font-label text-sm font-semibold">
+                  {signingIn ? 'Signing in...' : 'Sign In with Google'}
+                </span>
+              </button>
+            </>
           )}
         </section>
 

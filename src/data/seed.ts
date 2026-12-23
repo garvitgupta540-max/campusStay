@@ -437,6 +437,12 @@ export const INITIAL_ADMIN_REPORTS: AdminReportItem[] = [
   },
 ];
 
+export const ADMIN_REPORTS_SEED_IDS = new Set(INITIAL_ADMIN_REPORTS.map((r) => r.id));
+export const SAMPLE_LISTING_IDS = new Set(INITIAL_LISTINGS.map((l) => l.id));
+export const SAMPLE_ROOMMATE_IDS = new Set(INITIAL_ROOMMATES.map((r) => r.id));
+export const SAMPLE_CONVERSATION_IDS = new Set(INITIAL_CONVERSATIONS.map((c) => c.id));
+export const SAMPLE_REQUEST_IDS = new Set(INITIAL_REQUESTS.map((r) => r.id));
+
 export function formatINR(amount: number): string {
   return `₹${amount.toLocaleString('en-IN')}`;
 }

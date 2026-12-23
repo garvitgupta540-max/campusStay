@@ -4,6 +4,7 @@
  */
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { Capacitor } from '@capacitor/core';
 import {
   getRedirectResult,
   onAuthStateChanged,
@@ -13,12 +14,17 @@ import {
   type User,
 } from 'firebase/auth';
 import {
+  ADMIN_REPORTS_SEED_IDS,
   INITIAL_ADMIN_REPORTS,
   INITIAL_CONVERSATIONS,
   INITIAL_LISTINGS,
   INITIAL_REQUESTS,
   INITIAL_ROOMMATES,
   INITIAL_USER,
+  SAMPLE_CONVERSATION_IDS,
+  SAMPLE_LISTING_IDS,
+  SAMPLE_REQUEST_IDS,
+  SAMPLE_ROOMMATE_IDS,
 } from './data/seed';
 import type {
   AccommodationRequest,
@@ -57,6 +63,7 @@ import {
   updateUserProfileRemote,
 } from './services/firestoreService';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import { SplashScreenView } from './components/SplashScreenView';
 import {
   DesktopTopBar,
   MobileBottomNav,
@@ -93,6 +100,14 @@ interface PersistedState {
   adminReports: AdminReportItem[];
 }
 
+function dropSampleIfReal<T extends { id: string }>(
+  items: T[],
+  sampleIds: Set<string>
+): T[] {
+  const real = items.filter((item) => !sampleIds.has(item.id));
+  return real.length > 0 ? real : items;
+}
+
 function loadState(): PersistedState {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -100,30 +115,43 @@ function loadState(): PersistedState {
       throw new Error('empty');
     }
     const parsed = JSON.parse(raw) as Partial<PersistedState>;
+    const listings =
+      Array.isArray(parsed.listings) && parsed.listings.length > 0
+        ? dropSampleIfReal(parsed.listings, SAMPLE_LISTING_IDS)
+        : INITIAL_LISTINGS;
+    const hasRealListings = listings.some((l) => !SAMPLE_LISTING_IDS.has(l.id));
+    const roommates =
+      Array.isArray(parsed.roommates) && parsed.roommates.length > 0
+        ? dropSampleIfReal(parsed.roommates, SAMPLE_ROOMMATE_IDS)
+        : INITIAL_ROOMMATES;
+    const requests = Array.isArray(parsed.requests)
+      ? dropSampleIfReal(parsed.requests, SAMPLE_REQUEST_IDS)
+      : INITIAL_REQUESTS;
+    const conversations =
+      Array.isArray(parsed.conversations) && parsed.conversations.length > 0
+        ? dropSampleIfReal(parsed.conversations, SAMPLE_CONVERSATION_IDS)
+        : INITIAL_CONVERSATIONS;
+    const adminReports = Array.isArray(parsed.adminReports)
+      ? dropSampleIfReal(parsed.adminReports, ADMIN_REPORTS_SEED_IDS)
+      : INITIAL_ADMIN_REPORTS;
+    const savedIds = Array.isArray(parsed.savedIds)
+      ? hasRealListings
+        ? parsed.savedIds.filter((id) => !SAMPLE_LISTING_IDS.has(id))
+        : parsed.savedIds
+      : hasRealListings
+      ? []
+      : ['prop-viman-2bhk', 'prop-kothrud-pg'];
     return {
       user: parsed.user ? { ...INITIAL_USER, ...parsed.user } : INITIAL_USER,
-      listings:
-        Array.isArray(parsed.listings) && parsed.listings.length > 0
-          ? parsed.listings
-          : INITIAL_LISTINGS,
-      roommates:
-        Array.isArray(parsed.roommates) && parsed.roommates.length > 0
-          ? parsed.roommates
-          : INITIAL_ROOMMATES,
-      savedIds: Array.isArray(parsed.savedIds)
-        ? parsed.savedIds
-        : ['prop-viman-2bhk', 'prop-kothrud-pg'],
+      listings,
+      roommates,
+      savedIds,
       savedRoommateIds: Array.isArray(parsed.savedRoommateIds)
         ? parsed.savedRoommateIds
         : [],
-      requests: Array.isArray(parsed.requests) ? parsed.requests : INITIAL_REQUESTS,
-      conversations:
-        Array.isArray(parsed.conversations) && parsed.conversations.length > 0
-          ? parsed.conversations
-          : INITIAL_CONVERSATIONS,
-      adminReports: Array.isArray(parsed.adminReports)
-        ? parsed.adminReports
-        : INITIAL_ADMIN_REPORTS,
+      requests,
+      conversations,
+      adminReports,
     };
   } catch {
     return {
@@ -141,7 +169,19 @@ function loadState(): PersistedState {
 
 const CHROME_LESS_SCREENS: ScreenId[] = ['website', 'welcome', 'auth', 'onboarding', 'share-flat'];
 
+function isMobileAppExperience(): boolean {
+  if (Capacitor.isNativePlatform()) return true;
+  if (typeof window === 'undefined') return false;
+  const isStandalone =
+    window.matchMedia?.('(display-mode: standalone)').matches ||
+    (window.navigator as unknown as { standalone?: boolean }).standalone === true;
+  return isStandalone || window.innerWidth < 1024;
+}
+
 export default function App() {
+  const [bootOnMobile] = useState<boolean>(() => isMobileAppExperience());
+  const [showSplash, setShowSplash] = useState<boolean>(() => bootOnMobile);
+  const [splashFading, setSplashFading] = useState(false);
   const [state, setState] = useState<PersistedState>(() => loadState());
   const [fbUser, setFbUser] = useState<User | null>(null);
   const [authReady, setAuthReady] = useState(false);
@@ -152,7 +192,9 @@ export default function App() {
   const [roomOnlineUids, setRoomOnlineUids] = useState<Record<string, string[]>>({});
   const [roomTypingUids, setRoomTypingUids] = useState<Record<string, string | null>>({});
   const [syncNotice, setSyncNotice] = useState<string | null>(null);
-  const [screen, setScreen] = useState<ScreenId>('website');
+  const [screen, setScreen] = useState<ScreenId>(() =>
+    bootOnMobile ? 'welcome' : 'website'
+  );
   const [authInitialTab, setAuthInitialTab] = useState<'login' | 'register'>('login');
   const [selectedListingId, setSelectedListingId] = useState<string>(
     () => state.listings[0]?.id ?? 'prop-viman-2bhk'
@@ -232,6 +274,20 @@ export default function App() {
   useEffect(() => {
     void testConnection();
   }, []);
+
+  useEffect(() => {
+    if (!bootOnMobile) return;
+    const fadeTimer = window.setTimeout(() => {
+      setSplashFading(true);
+    }, 1350);
+    const hideTimer = window.setTimeout(() => {
+      setShowSplash(false);
+    }, 1680);
+    return () => {
+      window.clearTimeout(fadeTimer);
+      window.clearTimeout(hideTimer);
+    };
+  }, [bootOnMobile]);
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (nextUser) => {
@@ -442,6 +498,11 @@ export default function App() {
   }, [completeGoogleSignIn]);
 
   const handleGoogleSignIn = async () => {
+    if (Capacitor.isNativePlatform()) {
+      throw new Error(
+        'Google Sign-In popup is blocked inside Android WebView. Use Phone or College Email login below to continue on mobile.'
+      );
+    }
     try {
       const credential = await signInWithPopup(auth, googleProvider);
       await completeGoogleSignIn(credential.user);
@@ -553,7 +614,10 @@ export default function App() {
     };
     setState((prev) => ({
       ...prev,
-      requests: [localReq, ...prev.requests],
+      requests: [
+        localReq,
+        ...prev.requests.filter((r) => !SAMPLE_REQUEST_IDS.has(r.id)),
+      ],
     }));
 
     if (fbUser && remoteListingIds.has(listing.id) && listing.ownerUid) {
@@ -602,7 +666,10 @@ export default function App() {
     };
     setState((prev) => ({
       ...prev,
-      conversations: [newConv, ...prev.conversations],
+      conversations: [
+        newConv,
+        ...prev.conversations.filter((c) => !SAMPLE_CONVERSATION_IDS.has(c.id)),
+      ],
     }));
     setActiveConversationId(localId);
     navigate('messages');
@@ -662,7 +729,10 @@ export default function App() {
     };
     setState((prev) => ({
       ...prev,
-      conversations: [newConv, ...prev.conversations],
+      conversations: [
+        newConv,
+        ...prev.conversations.filter((c) => !SAMPLE_CONVERSATION_IDS.has(c.id)),
+      ],
     }));
     setActiveConversationId(localId);
     navigate('messages');
@@ -765,7 +835,10 @@ export default function App() {
     };
     setState((prev) => ({
       ...prev,
-      adminReports: [localReport, ...prev.adminReports],
+      adminReports: [
+        localReport,
+        ...prev.adminReports.filter((r) => !ADMIN_REPORTS_SEED_IDS.has(r.id)),
+      ],
     }));
 
     if (fbUser) {
@@ -791,10 +864,14 @@ export default function App() {
   };
 
   const handlePublishListing = (listing: PropertyListing) => {
-    setState((prev) => ({
-      ...prev,
-      listings: [listing, ...prev.listings],
-    }));
+    setState((prev) => {
+      const realOnly = prev.listings.filter((l) => !SAMPLE_LISTING_IDS.has(l.id));
+      return {
+        ...prev,
+        listings: [listing, ...realOnly],
+        savedIds: prev.savedIds.filter((id) => !SAMPLE_LISTING_IDS.has(id)),
+      };
+    });
 
     if (fbUser) {
       void createListingRemote(listing, fbUser)
@@ -860,7 +937,9 @@ export default function App() {
 
   return (
     <ErrorBoundary>
-      <div className="min-h-screen bg-background text-on-background">
+      <div className="min-h-[100dvh] overflow-x-hidden bg-background text-on-background">
+        {showSplash && <SplashScreenView fading={splashFading} />}
+
         {syncNotice && (
           <div
             role="status"
@@ -1034,6 +1113,10 @@ export default function App() {
           onOpenShareFlat={() => navigate('share-flat')}
           onOpenAdmin={() => navigate('admin')}
           onOpenWebsite={() => navigate('website')}
+          onOpenLogin={() => {
+            setAuthInitialTab('login');
+            navigate('auth');
+          }}
           onGoogleSignIn={handleGoogleSignIn}
           onLogout={() => void handleLogout()}
         />
