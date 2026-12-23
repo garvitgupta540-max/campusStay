@@ -15,6 +15,7 @@
     "mobile:ios": "npm run build && npx cap sync ios && npx cap open ios"
   },
   "dependencies": {
+    "@capacitor-firebase/authentication": "^7.5.0",
     "@capacitor/android": "7",
     "@capacitor/cli": "7",
     "@capacitor/core": "7",

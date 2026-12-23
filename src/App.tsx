@@ -6,13 +6,16 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Capacitor } from '@capacitor/core';
 import {
+  GoogleAuthProvider,
   getRedirectResult,
   onAuthStateChanged,
+  signInWithCredential,
   signInWithPopup,
   signInWithRedirect,
   signOut,
   type User,
 } from 'firebase/auth';
+import { FirebaseAuthentication } from '@capacitor-firebase/authentication';
 import {
   ADMIN_REPORTS_SEED_IDS,
   INITIAL_ADMIN_REPORTS,
@@ -499,9 +502,23 @@ export default function App() {
 
   const handleGoogleSignIn = async () => {
     if (Capacitor.isNativePlatform()) {
-      throw new Error(
-        'Google Sign-In popup is blocked inside Android WebView. Use Phone or College Email login below to continue on mobile.'
-      );
+      try {
+        const result = await FirebaseAuthentication.signInWithGoogle();
+        const idToken = result.credential?.idToken;
+        if (!idToken) {
+          throw new Error('Google sign-in did not return an ID token. Check Firebase SHA-1 and google-services.json.');
+        }
+        const credential = GoogleAuthProvider.credential(idToken);
+        const userCredential = await signInWithCredential(auth, credential);
+        await completeGoogleSignIn(userCredential.user);
+        return;
+      } catch (err) {
+        const message = err instanceof Error ? err.message : String(err);
+        if (message.toLowerCase().includes('cancel')) {
+          throw new Error('Google sign-in was cancelled.');
+        }
+        throw err;
+      }
     }
     try {
       const credential = await signInWithPopup(auth, googleProvider);
@@ -531,6 +548,9 @@ export default function App() {
   };
 
   const handleLogout = async () => {
+    if (Capacitor.isNativePlatform()) {
+      await FirebaseAuthentication.signOut().catch(() => {});
+    }
     if (fbUser) {
       await signOut(auth);
       setRemoteConversationIds(new Set());

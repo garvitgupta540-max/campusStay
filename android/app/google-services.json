@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "284390512646",
+    "project_id": "animated-primacy-z5zxv",
+    "storage_bucket": "animated-primacy-z5zxv.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:284390512646:android:f3e1148a2fab3a34180b87",
+        "android_client_info": {
+          "package_name": "in.campusstay.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "284390512646-6ldbvff5ae4qvkk6slu5chaq8kkt68v4.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCNtz77GGxTWbHEJ3lPEZsIBW0oW9a3JNA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "284390512646-6ldbvff5ae4qvkk6slu5chaq8kkt68v4.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
