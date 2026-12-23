@@ -6,7 +6,6 @@ import App from './App.tsx';
 import './index.css';
 
 if (Capacitor.isNativePlatform()) {
-  void StatusBar.setOverlaysWebView({ overlay: false }).catch(() => {});
   void StatusBar.setStyle({ style: Style.Dark }).catch(() => {});
   void StatusBar.setBackgroundColor({ color: '#315CDB' }).catch(() => {});
   void SplashScreen.hide().catch(() => {});

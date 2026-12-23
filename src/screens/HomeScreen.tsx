@@ -178,7 +178,7 @@ export function HomeScreen({
 
       <main className="max-w-7xl mx-auto px-4 lg:px-6 pt-5 lg:pt-8 flex flex-col gap-6 lg:gap-9">
         {/* Hero Greeting + Search Strip */}
-        <section className="flex flex-col gap-5 lg:gap-6">
+        <section className="flex flex-col gap-5 lg:gap-6 overflow-x-clip">
           <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
             <div className="flex flex-col gap-1.5">
               <div className="hidden lg:flex items-center gap-2">

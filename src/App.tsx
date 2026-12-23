@@ -937,7 +937,7 @@ export default function App() {
 
   return (
     <ErrorBoundary>
-      <div className="min-h-screen overflow-x-clip bg-background text-on-background">
+      <div className="min-h-screen bg-background text-on-background">
         {showSplash && <SplashScreenView fading={splashFading} />}
 
         {syncNotice && (
